@@ -19,11 +19,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - RF MOSFET PyCells: initial version
 - `NoFillerStack` PCell: initial version
 - `ptap1` PCell: initial version
+- `lvsres`: `ihp-sg13g2`: metal resistor PCell for KLayout and Xschem symbol, to split a net such as a coil into parts LVS can tell apart ([#1121](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1121))
 - PDK modules: initial integration of PDK extensions in Xschem and KLayout
 
 #### LVS
 - KLayout LVS: `--disable_tap_extraction` option ([#1032](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1032))
 - KLayout LVS: `--purge-devices` CLI parameter; `PURGE` conditional honored in `rfmos_model_mapping.lvs` ([#1105](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1105))
+- KLayout LVS: `ihp-sg13g2`, `ihp-sg13cmos5l`: `lvsres` metal resistor, read and written as `lvsres layer=<metal>` ([#1121](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1121))
+- KLayout LVS: `ihp-sg13g2`, `ihp-sg13cmos5l`: `lvsres` compares only W, since the length is fixed per layer. Resistors of one layer merge in series only at equal W and across a node that connects nothing else
 
 #### SRAM
 - SRAM: automated cross-view validation
