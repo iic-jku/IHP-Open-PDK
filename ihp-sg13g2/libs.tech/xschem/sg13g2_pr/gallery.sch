@@ -298,8 +298,7 @@ nr_r=2}
 C {sg13g2_pr/lvsres.sym} 880 -980 0 0 {name=R6
 w=5e-6
 l=1e-6
-r=1e-6
-spiceprefix=X
+spiceprefix=R
 layer=Metal1
 model=lvsres
 }
