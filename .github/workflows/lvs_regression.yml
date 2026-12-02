@@ -59,6 +59,10 @@ jobs:
       - name: 🧪 Run cap_cmomf LVS Checks
         run: make test-LVS-cmomf-checks PDK=${{ matrix.pdk }}
 
+      - name: 🧪 Run lvsres LVS Checks
+        if: matrix.pdk == 'ihp-sg13g2'
+        run: make test-LVS-lvsres-checks PDK=${{ matrix.pdk }}
+
   lvs_regression_cells:
     runs-on: ubuntu-latest
 
