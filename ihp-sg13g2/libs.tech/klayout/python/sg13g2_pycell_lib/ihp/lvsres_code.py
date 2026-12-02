@@ -22,7 +22,6 @@ from cni.dlo import *
 from .geometry import *
 from .utility_functions import *
 
-import math
 
 class lvsres(DloGen):
 
@@ -92,5 +91,5 @@ class lvsres(DloGen):
         
         # plus term
         MkPin(self, 'PLUS', 1, Box(resBbx.left, resBbx.bottom, resBbx.left-pinWid, resBbx.top), metLay)
-	      # minus terminal
+        # minus terminal
         MkPin(self, 'MINUS', 2, Box(resBbx.right, resBbx.top, resBbx.right+pinWid, resBbx.bottom), metLay)
