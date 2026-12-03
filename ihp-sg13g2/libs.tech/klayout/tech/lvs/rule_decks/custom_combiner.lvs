@@ -102,9 +102,8 @@ module DeviceCombinerMethods
     dev_net = dev.net_for_terminal(term)
     return false unless dev_net && dev_net.expanded_name == net.expanded_name
 
-    found = false
-    net.each_terminal { |t| found ||= t.device.id == dev.id && t.terminal_id == term }
-    found
+    net.each_terminal { |t| return true if t.device.id == dev.id && t.terminal_id == term }
+    false
   end
 
   # A helper function to check whether two device connected in series
