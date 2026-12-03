@@ -258,8 +258,8 @@ class RESDeviceCombiner < RBA::GenericDeviceCombiner
 end
 
 # Metal resistors (lvsres). The parameters follow KLayout's built-in resistor combiner, but
-# a series merge needs equal W, as for the poly resistors: otherwise the W of two leads
-# merges into one value and LVS passes with the leads swapped.
+# a series merge needs equal W and equal L: otherwise two leads told apart by W or by L
+# merge into one resistor and LVS passes with the leads swapped.
 class MetalResDeviceCombiner < RBA::GenericDeviceCombiner
   include DeviceCombinerMethods
 
@@ -272,7 +272,7 @@ class MetalResDeviceCombiner < RBA::GenericDeviceCombiner
       a.set_parameter('R', r_a + r_b < 1e-10 ? 0.0 : r_a * r_b / (r_a + r_b))
       a.set_parameter('W', w_a + w_b)
       a.set_parameter('L', l_a < 1e-10 || l_b < 1e-10 ? 0.0 : (w_a + w_b) / (w_a / l_a + w_b / l_b))
-    elsif SERIES_RES && same_parameter(a, b, 'W') && merge_series(a, b, 0, 1)
+    elsif SERIES_RES && same_parameter(a, b, 'W') && same_parameter(a, b, 'L') && merge_series(a, b, 0, 1)
       a.set_parameter('R', r_a + r_b)
       a.set_parameter('L', l_a + l_b)
     else

@@ -18,15 +18,16 @@
 # lvsres LVS checks.
 #
 # lvsres devices of one layer are combined before the comparison: in series
-# only at equal W and only across a node that connects the two resistors and
-# nothing else, in parallel whatever their W. These cases hold that behaviour.
+# only at equal W and L and only across a node that connects the two resistors
+# and nothing else, in parallel whatever their W and L. These cases hold that
+# behaviour.
 # The unit regression can only hold cases that pass, so the cases that have to
 # fail live here. Each case declares the verdict it expects, and the script
 # fails if a case stops behaving the way it is recorded to behave.
 #
 # The cases marked PASS against a netlist that differs from the layout
-# (series_equal_one, parallel_one, series_equal_shorted) record what the
-# combination and the extraction accept, so a change to them surfaces here.
+# (series_equal_one, parallel_one) record what the combination accepts, so a
+# change to it surfaces here.
 #
 # Cases run in flat mode unless a sixth argument says otherwise. They compare
 # the top-level pins (no --ignore_top_ports_mismatch): LA and LB are told apart
@@ -80,7 +81,7 @@ run_case() {
   fi
 }
 
-# --- series: merge only at equal W -----------------------------------------
+# --- series: merge only at equal W and L -----------------------------------
 
 # 4 um on the LA side, 3 um on the LB side.
 run_case "01_series_match" \
@@ -97,8 +98,9 @@ run_case "03_series_swapped_deep" \
 run_case "04_series_equal_match" \
   "lvsres_series_equal.gds" "lvsres_series_equal" "series_equal.cdl" "PASS"
 
-# The same two against one 4 um resistor: equal widths merge and L is not
-# compared, so the count of resistors in such a chain is not checked.
+# The same two against one 4 um resistor twice as long: the series merge adds
+# the lengths, so the count of resistors in such a chain is not checked, only
+# their total length.
 run_case "05_series_equal_against_one" \
   "lvsres_series_equal.gds" "lvsres_series_equal" "series_equal_one.cdl" "PASS"
 
@@ -138,13 +140,24 @@ run_case "13_split_label_deep" \
 # --- a shorted resistor in a chain of equal W ------------------------------
 
 # A strap shorts R2 of lvsres_series_equal. Flat extraction drops a resistor
-# whose two ends land on one polygon, with only a warning in the log. The two
-# schematic resistors merge into one and L is not compared, so the short
-# passes. Deep mode keeps R2 with both ends on LB and fails.
+# whose two ends land on one polygon, with only a warning in the log, so the
+# layout keeps one resistor 2 um long against the merged 4 um of the schematic
+# and fails on L. Deep mode keeps R2 with both ends on LB and fails as well.
 run_case "14_series_equal_shorted" \
-  "lvsres_series_equal_shorted.gds" "lvsres_series_equal_shorted" "series_equal_shorted.cdl" "PASS"
+  "lvsres_series_equal_shorted.gds" "lvsres_series_equal_shorted" "series_equal_shorted.cdl" "FAIL"
 run_case "15_series_equal_shorted_deep" \
   "lvsres_series_equal_shorted.gds" "lvsres_series_equal_shorted" "series_equal_shorted.cdl" "FAIL" "deep"
+
+# --- series: equal W, different L ------------------------------------------
+
+# 2 um long on the LA side, 3 um long on the LB side, both 4 um wide. They do
+# not merge, so the swapped lengths fail like the swapped widths of case 02.
+run_case "16_series_len_match" \
+  "lvsres_series_len.gds" "lvsres_series_len" "series_len.cdl" "PASS"
+run_case "17_series_len_swapped" \
+  "lvsres_series_len.gds" "lvsres_series_len" "series_len_swapped.cdl" "FAIL"
+run_case "18_series_len_swapped_deep" \
+  "lvsres_series_len.gds" "lvsres_series_len" "series_len_swapped.cdl" "FAIL" "deep"
 
 if [[ "${FAILED}" -ne 0 ]]; then
   echo "lvsres checks FAILED (${FAILED} of ${CASES} case(s) did not behave as recorded)."

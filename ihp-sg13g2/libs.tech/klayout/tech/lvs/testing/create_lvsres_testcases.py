@@ -20,14 +20,15 @@
 # testcases/manual_tests/lvsres_checks/.
 #
 # The checks hold the cases that decide how lvsres devices combine before the
-# comparison: two resistors of one layer in series merge only at equal W and
-# only across a node that connects nothing else, and two layout nets that carry
-# the same label are still two nets. Each layout is a TopMetal2 trace with
+# comparison: two resistors of one layer in series merge only at equal W and L
+# and only across a node that connects nothing else, and two layout nets that
+# carry the same label are still two nets. Each layout is a TopMetal2 trace with
 # lvsres PCell instances; the trace is cut under every resistor body and the
 # PCell's own metal bridges the cut.
 #
 #   lvsres_series.gds        LA -R(4u)- n -R(3u)- LB
 #   lvsres_series_equal.gds  LA -R(4u)- n -R(4u)- LB
+#   lvsres_series_len.gds    LA -R(4u, L=2u)- n -R(4u, L=3u)- LB
 #   lvsres_parallel.gds      R(4u) and R(3u) side by side between LA and LB
 #   lvsres_hier.gds          lvsres_series_equal, with n also feeding the pin
 #                            of a sub-cell that holds a third lvsres
@@ -70,15 +71,15 @@ TM2_PIN = (134, 2)
 TM2_TEXT = (134, 25)
 
 LAYER = "TopMetal2"
-LENGTH = 2.0     # the fixed lvsres length on TopMetal2, in um
+LENGTH = 2.0     # lvsres length unless a case sets its own, in um
 TRACE = 4.0      # trace width, in um
 BRIDGE = 1.0     # trace narrowed to the resistor width this far past each end
 
 
-def _pcell(layout, width):
+def _pcell(layout, width, length):
     """Instantiate an lvsres PCell, failing loudly if the library is absent."""
     cell = layout.create_cell(PCELL_NAME, LIB_NAME, {
-        "layer": LAYER, "width": "%gu" % width, "length": "%gu" % LENGTH})
+        "layer": LAYER, "width": "%gu" % width, "length": "%gu" % length})
     if cell is None:
         raise SystemExit(
             "%s PCell not found in %s. Check KLAYOUT_PATH and that the "
@@ -95,17 +96,19 @@ def _new_layout(name):
 
 def _trace(layout, cell, x0, x1, y, resistors):
     """Horizontal TopMetal2 trace from x0 to x1 at height y, with an lvsres
-    centred at each x of `resistors` (a list of (x, width))."""
+    centred at each x of `resistors` (a list of (x, width) or (x, width, length))."""
     region = pya.Region(pya.DBox(x0, y - TRACE / 2, x1, y + TRACE / 2).to_itype(layout.dbu))
-    for x, w in resistors:
+    for res in resistors:
+        x, w = res[0], res[1]
+        length = res[2] if len(res) > 2 else LENGTH
         # Narrow the trace to the resistor width around the resistor, then cut
         # it under the body. The PCell's metal reaches 0.2 um past both ends of
         # the body and joins the two halves again.
-        span = pya.DBox(x - LENGTH / 2 - BRIDGE, y - TRACE / 2, x + LENGTH / 2 + BRIDGE, y + TRACE / 2)
+        span = pya.DBox(x - length / 2 - BRIDGE, y - TRACE / 2, x + length / 2 + BRIDGE, y + TRACE / 2)
         region -= pya.Region(span.to_itype(layout.dbu))
         region += pya.Region(pya.DBox(span.left, y - w / 2, span.right, y + w / 2).to_itype(layout.dbu))
-        region -= pya.Region(pya.DBox(x - LENGTH / 2, y - TRACE, x + LENGTH / 2, y + TRACE).to_itype(layout.dbu))
-        cell.insert(pya.DCellInstArray(_pcell(layout, w).cell_index(), pya.DTrans(x, y - w / 2)))
+        region -= pya.Region(pya.DBox(x - length / 2, y - TRACE, x + length / 2, y + TRACE).to_itype(layout.dbu))
+        cell.insert(pya.DCellInstArray(_pcell(layout, w, length).cell_index(), pya.DTrans(x, y - w / 2)))
     cell.shapes(layout.layer(*TM2)).insert(region)
 
 
@@ -180,6 +183,7 @@ def main():
     print("Generating lvsres LVS check layouts")
     build_line("lvsres_series", [(10.0, 4.0), (50.0, 3.0)])
     build_line("lvsres_series_equal", [(10.0, 4.0), (50.0, 4.0)])
+    build_line("lvsres_series_len", [(10.0, 4.0, 2.0), (50.0, 4.0, 3.0)])
     build_parallel()
     build_hier("lvsres_hier", True)
     build_hier("lvsres_hier_open", False)

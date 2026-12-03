@@ -143,11 +143,9 @@ class RES2 < RBA::DeviceClassResistor
     enable_parameter('W', true)
     enable_parameter('L', true)
     enable_parameter('R', false)
-    # lvsres has a fixed length per layer, so only W is compared. The class carries the layer.
-    # L stays a primary parameter for the netlist browser and needs an explicit ignore:
-    # EqualDeviceParameters compares every primary parameter it does not name.
+    # W and L are compared exactly. The class carries the layer, and R is not compared.
     self.equal_parameters = RBA::EqualDeviceParameters::new(parameter_id('W'), 0.0, 0.0) +
-                            RBA::EqualDeviceParameters::ignore(parameter_id('L'))
+                            RBA::EqualDeviceParameters::new(parameter_id('L'), 0.0, 0.0)
   end
 end
 

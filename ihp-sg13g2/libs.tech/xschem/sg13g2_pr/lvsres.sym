@@ -16,8 +16,8 @@ v {xschem version=3.4.8RC file_version=1.3
 }
 G {}
 K {type=res
-format="tcleval(@spiceprefix@name @pinlist [if \{ [catch \{ from_eng @w \} lvsres_w] || ![string is double -strict $lvsres_w] || $lvsres_w <= 0 \} \{ list 1e-6 \} else \{ ev7 \{ [if \{ [string equal -nocase @layer TopMetal1] \} \{ list 0.018 * 1.64e-6 \} elseif \{ [string equal -nocase @layer TopMetal2] \} \{ list 0.011 * 2.0e-6 \} elseif \{ [string equal -nocase @layer Metal1] \} \{ list 0.110 * 1e-6 \} else \{ list 0.088 * 1e-6 \}] / $lvsres_w \} \}])"
-lvs_format="tcleval(R@name @pinlist @model layer=@layer w=@w l=[if \{ [string equal -nocase @layer TopMetal1] \} \{ list 1.64e-6 \} elseif \{ [string equal -nocase @layer TopMetal2] \} \{ list 2.0e-6 \} else \{ list 1e-6 \}])"
+format="tcleval(@spiceprefix@name @pinlist [if \{ [catch \{ from_eng @w \} lvsres_w] || [catch \{ from_eng @l \} lvsres_l] || ![string is double -strict $lvsres_w] || ![string is double -strict $lvsres_l] || $lvsres_w <= 0 || $lvsres_l <= 0 \} \{ list 1e-6 \} else \{ ev7 \{ [if \{ [string equal -nocase @layer TopMetal1] \} \{ list 0.018 \} elseif \{ [string equal -nocase @layer TopMetal2] \} \{ list 0.011 \} elseif \{ [string equal -nocase @layer Metal1] \} \{ list 0.110 \} else \{ list 0.088 \}] * $lvsres_l / $lvsres_w \} \}])"
+lvs_format="R@name @pinlist @model layer=@layer w=@w l=@l"
 template="name=R1
 w=5e-6
 l=1e-6
