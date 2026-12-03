@@ -35,6 +35,9 @@
 #                            pin cut, so the sub-cell pin floats
 #   lvsres_split_label.gds   lvsres_series_equal, with both trace ends labelled
 #                            LA and not connected to each other
+#   lvsres_series_equal_shorted.gds
+#                            lvsres_series_equal, with a strap around the second
+#                            resistor that shorts it
 #
 # The generated files are checked in, so the checks do not need a working PCell
 # library at test time (same convention as create_cap_cmomf_testcases.py). GDS
@@ -131,6 +134,19 @@ def build_line(name, resistors, labels=(("LA", 1.0), ("LB", 59.0))):
     _write(layout, name)
 
 
+def build_shorted():
+    """lvsres_series_equal with a strap from x = 44 to 56 that runs above the
+    trace and shorts the second resistor."""
+    layout, top = _new_layout("lvsres_series_equal_shorted")
+    _trace(layout, top, 0.0, 60.0, 0.0, [(10.0, 4.0), (50.0, 4.0)])
+    _box(layout, top, 44.0, 1.0, 46.0, 7.0)
+    _box(layout, top, 44.0, 5.0, 56.0, 7.0)
+    _box(layout, top, 54.0, 1.0, 56.0, 7.0)
+    _label(layout, top, "LA", 1.0, 0.0)
+    _label(layout, top, "LB", 59.0, 0.0)
+    _write(layout, "lvsres_series_equal_shorted")
+
+
 def build_parallel():
     """Two resistors side by side, the two traces joined at both ends."""
     layout, top = _new_layout("lvsres_parallel")
@@ -168,6 +184,7 @@ def main():
     build_hier("lvsres_hier", True)
     build_hier("lvsres_hier_open", False)
     build_line("lvsres_split_label", [(10.0, 4.0), (50.0, 4.0)], labels=(("LA", 1.0), ("LA", 59.0)))
+    build_shorted()
     print("Done.")
 
 

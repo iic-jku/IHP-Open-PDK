@@ -25,8 +25,8 @@
 # fails if a case stops behaving the way it is recorded to behave.
 #
 # The cases marked PASS against a netlist that differs from the layout
-# (series_equal_one, parallel_one) record what the combination accepts, so a
-# change to it surfaces here.
+# (series_equal_one, parallel_one, series_equal_shorted) record what the
+# combination and the extraction accept, so a change to them surfaces here.
 #
 # Cases run in flat mode unless a sixth argument says otherwise. They compare
 # the top-level pins (no --ignore_top_ports_mismatch): LA and LB are told apart
@@ -134,6 +134,17 @@ run_case "12_split_label" \
   "lvsres_split_label.gds" "lvsres_split_label" "split_label.cdl" "FAIL"
 run_case "13_split_label_deep" \
   "lvsres_split_label.gds" "lvsres_split_label" "split_label.cdl" "FAIL" "deep"
+
+# --- a shorted resistor in a chain of equal W ------------------------------
+
+# A strap shorts R2 of lvsres_series_equal. Flat extraction drops a resistor
+# whose two ends land on one polygon, with only a warning in the log. The two
+# schematic resistors merge into one and L is not compared, so the short
+# passes. Deep mode keeps R2 with both ends on LB and fails.
+run_case "14_series_equal_shorted" \
+  "lvsres_series_equal_shorted.gds" "lvsres_series_equal_shorted" "series_equal_shorted.cdl" "PASS"
+run_case "15_series_equal_shorted_deep" \
+  "lvsres_series_equal_shorted.gds" "lvsres_series_equal_shorted" "series_equal_shorted.cdl" "FAIL" "deep"
 
 if [[ "${FAILED}" -ne 0 ]]; then
   echo "lvsres checks FAILED (${FAILED} of ${CASES} case(s) did not behave as recorded)."
