@@ -45,7 +45,7 @@ L 4 -7.5 12.5 0 10 {}
 L 4 0 0 0 10 {}
 B 5 -2.5 -2.5 2.5 2.5 {name=P dir=inout propag=1 sim_pinnumber=1}
 B 5 -2.5 57.5 2.5 62.5 {name=M dir=inout propag=0 sim_pinnumber=2}
-T {tcleval(w/l = @w / [if \{ [string equal -nocase @layer TopMetal1] \} \{ list 1.64e-6 \} elseif \{ [string equal -nocase @layer TopMetal2] \} \{ list 2.0e-6 \} else \{ list 1e-6 \}])} 15 25 0 0 0.2 0.2 {layer=13}
+T {w/l = @w / @l} 15 25 0 0 0.2 0.2 {layer=13}
 T {layer = @layer} 15 38 0 0 0.2 0.2 {layer=13}
 T {@name} 15 1.25 0 0 0.2 0.2 {}
 T {@symname} 15 12.25 0 0 0.2 0.2 {}

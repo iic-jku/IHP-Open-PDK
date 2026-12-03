@@ -336,6 +336,13 @@ proc lvsres_drc {instance model layer r w l } {
         append res "->Allowed layers: [join $allowed_layers {, }]" \n
     }
   
+  # w and l go into the LVS netlist as they are, and LVS compares both with the layout
+  foreach {name value} [list w $w l $l] {
+    if {[catch {from_eng $value} v] || ![string is double -strict $v] || $v <= 0} {
+      append res "$instance: ${name}=${value} is not a positive number." \n
+    }
+  }
+  
   #puts "$instance $symbol $layer $r $w $l"
   return $res
 }
