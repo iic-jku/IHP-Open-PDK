@@ -136,10 +136,13 @@ end
 class RES2 < RBA::DeviceClassResistor
   def initialize
     super
-    # Apply merge switches during simplify as well as explicit combine_devices.
-    self.supports_serial_combination = SERIES_RES
+    # lvsres merge in parallel only, during simplify as well as explicit combine_devices.
+    # With L compared, a series merge either joins two lengths that tell leads apart or, at
+    # equal L only, depends on the netlist order: 2u + 2u gives 4u, which no longer joins a
+    # third 2u. So every lvsres of the layout needs its own in the schematic.
+    self.supports_serial_combination = false
     self.supports_parallel_combination = PARALLEL_RES
-    self.combiner = MetalResDeviceCombiner.new if SERIES_RES || PARALLEL_RES
+    self.combiner = MetalResDeviceCombiner.new if PARALLEL_RES
     enable_parameter('W', true)
     enable_parameter('L', true)
     enable_parameter('R', false)

@@ -17,17 +17,16 @@
 # ==============================================================
 # lvsres LVS checks.
 #
-# lvsres devices of one layer are combined before the comparison: in series
-# only at equal W and L and only across a node that connects the two resistors
-# and nothing else, in parallel whatever their W and L. These cases hold that
-# behaviour.
+# lvsres devices of one layer are combined before the comparison in parallel,
+# whatever their W and L, and never in series, so each lvsres of the layout
+# needs its own in the schematic. These cases hold that behaviour.
 # The unit regression can only hold cases that pass, so the cases that have to
 # fail live here. Each case declares the verdict it expects, and the script
 # fails if a case stops behaving the way it is recorded to behave.
 #
-# The cases marked PASS against a netlist that differs from the layout
-# (series_equal_one, parallel_one) record what the combination accepts, so a
-# change to it surfaces here.
+# The case marked PASS against a netlist that differs from the layout
+# (parallel_one) records what the combination accepts, so a change to it
+# surfaces here.
 #
 # Cases run in flat mode unless a sixth argument says otherwise. They compare
 # the top-level pins (no --ignore_top_ports_mismatch): LA and LB are told apart
@@ -81,14 +80,14 @@ run_case() {
   fi
 }
 
-# --- series: merge only at equal W and L -----------------------------------
+# --- series: no merge, so W and L tell the leads apart ---------------------
 
 # 4 um on the LA side, 3 um on the LB side.
 run_case "01_series_match" \
   "lvsres_series.gds" "lvsres_series" "series.cdl" "PASS"
 
 # The widths swapped, as if LA and LB were swapped. A series merge regardless
-# of W turns both sides into one resistor and lets this pass.
+# of W would turn both sides into one resistor and let this pass.
 run_case "02_series_swapped" \
   "lvsres_series.gds" "lvsres_series" "series_swapped.cdl" "FAIL"
 run_case "03_series_swapped_deep" \
@@ -98,11 +97,10 @@ run_case "03_series_swapped_deep" \
 run_case "04_series_equal_match" \
   "lvsres_series_equal.gds" "lvsres_series_equal" "series_equal.cdl" "PASS"
 
-# The same two against one 4 um resistor twice as long: the series merge adds
-# the lengths, so the count of resistors in such a chain is not checked, only
-# their total length.
+# The same two against one 4 um resistor twice as long. Without a series merge
+# the count of resistors is checked, so this fails.
 run_case "05_series_equal_against_one" \
-  "lvsres_series_equal.gds" "lvsres_series_equal" "series_equal_one.cdl" "PASS"
+  "lvsres_series_equal.gds" "lvsres_series_equal" "series_equal_one.cdl" "FAIL"
 
 # --- parallel: the widths add ----------------------------------------------
 
@@ -114,15 +112,16 @@ run_case "07_parallel_against_one" \
 # --- no merge across a node that connects more than the two resistors ------
 
 # The node between R1 and R2 also feeds a sub-cell pin. In deep mode the node
-# keeps that pin, so a merge across it would leave the sub-cell on a net of
-# its own.
+# keeps that pin, so a series merge across it would leave the sub-cell on a
+# net of its own. The deck merges no lvsres in series, these cases guard that.
 run_case "08_hier_match_deep" \
   "lvsres_hier.gds" "lvsres_hier" "hier.cdl" "PASS" "deep"
 run_case "09_hier_match" \
   "lvsres_hier.gds" "lvsres_hier" "hier.cdl" "PASS"
 
-# The strap from the node to the sub-cell pin is cut. Without the check on the
-# node, deep mode merges R1 and R2 on both sides and the open passes.
+# The strap from the node to the sub-cell pin is cut. A series merge that
+# ignores the sub-cell pin merges R1 and R2 on both sides in deep mode, and
+# the open passes.
 run_case "10_hier_open_deep" \
   "lvsres_hier_open.gds" "lvsres_hier_open" "hier_open.cdl" "FAIL" "deep"
 run_case "11_hier_open" \
@@ -141,8 +140,8 @@ run_case "13_split_label_deep" \
 
 # A strap shorts R2 of lvsres_series_equal. Flat extraction drops a resistor
 # whose two ends land on one polygon, with only a warning in the log, so the
-# layout keeps one resistor 2 um long against the merged 4 um of the schematic
-# and fails on L. Deep mode keeps R2 with both ends on LB and fails as well.
+# layout keeps one resistor against the two of the schematic and fails. Deep
+# mode keeps R2 with both ends on LB and fails as well.
 run_case "14_series_equal_shorted" \
   "lvsres_series_equal_shorted.gds" "lvsres_series_equal_shorted" "series_equal_shorted.cdl" "FAIL"
 run_case "15_series_equal_shorted_deep" \
@@ -150,14 +149,28 @@ run_case "15_series_equal_shorted_deep" \
 
 # --- series: equal W, different L ------------------------------------------
 
-# 2 um long on the LA side, 3 um long on the LB side, both 4 um wide. They do
-# not merge, so the swapped lengths fail like the swapped widths of case 02.
+# 2 um long on the LA side, 3 um long on the LB side, both 4 um wide. The
+# swapped lengths fail like the swapped widths of case 02.
 run_case "16_series_len_match" \
   "lvsres_series_len.gds" "lvsres_series_len" "series_len.cdl" "PASS"
 run_case "17_series_len_swapped" \
   "lvsres_series_len.gds" "lvsres_series_len" "series_len_swapped.cdl" "FAIL"
 run_case "18_series_len_swapped_deep" \
   "lvsres_series_len.gds" "lvsres_series_len" "series_len_swapped.cdl" "FAIL" "deep"
+
+# --- a chain of three equal resistors --------------------------------------
+
+# Three 4 um resistors 2 um long in series. A series merge of equal resistors
+# gives 2u + 2u = 4u, which no longer joins the third, so its result depends on
+# the order of the netlist: listed from LB to LA, the schematic merged other
+# pairs than the layout and failed. Without a series merge every order
+# matches, and one resistor of the total length does not.
+run_case "19_chain3_match" \
+  "lvsres_chain3.gds" "lvsres_chain3" "chain3.cdl" "PASS"
+run_case "20_chain3_reversed" \
+  "lvsres_chain3.gds" "lvsres_chain3" "chain3_reversed.cdl" "PASS"
+run_case "21_chain3_against_one" \
+  "lvsres_chain3.gds" "lvsres_chain3" "chain3_one.cdl" "FAIL"
 
 if [[ "${FAILED}" -ne 0 ]]; then
   echo "lvsres checks FAILED (${FAILED} of ${CASES} case(s) did not behave as recorded)."

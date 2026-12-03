@@ -15,8 +15,7 @@
 * SPDX-License-Identifier: Apache-2.0
 *==========================================================================
 * One 4 um resistor of twice the length against the two in series of
-* lvsres_series_equal.gds. Equal resistors merge in series and their lengths
-* add, so the count of resistors in a chain of equal ones is not checked.
+* lvsres_series_equal.gds. lvsres never merge in series, so the count differs.
 
 .SUBCKT lvsres_series_equal LA LB
 R1 LA LB lvsres layer=TopMetal2 w=4u l=4u

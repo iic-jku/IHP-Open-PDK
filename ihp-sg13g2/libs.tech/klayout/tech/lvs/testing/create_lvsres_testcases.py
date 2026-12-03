@@ -20,15 +20,15 @@
 # testcases/manual_tests/lvsres_checks/.
 #
 # The checks hold the cases that decide how lvsres devices combine before the
-# comparison: two resistors of one layer in series merge only at equal W and L
-# and only across a node that connects nothing else, and two layout nets that
-# carry the same label are still two nets. Each layout is a TopMetal2 trace with
+# comparison: they merge in parallel only, never in series, and two layout nets
+# that carry the same label are still two nets. Each layout is a TopMetal2 trace with
 # lvsres PCell instances; the trace is cut under every resistor body and the
 # PCell's own metal bridges the cut.
 #
 #   lvsres_series.gds        LA -R(4u)- n -R(3u)- LB
 #   lvsres_series_equal.gds  LA -R(4u)- n -R(4u)- LB
 #   lvsres_series_len.gds    LA -R(4u, L=2u)- n -R(4u, L=3u)- LB
+#   lvsres_chain3.gds        LA -R(4u)- n1 -R(4u)- n2 -R(4u)- LB
 #   lvsres_parallel.gds      R(4u) and R(3u) side by side between LA and LB
 #   lvsres_hier.gds          lvsres_series_equal, with n also feeding the pin
 #                            of a sub-cell that holds a third lvsres
@@ -184,6 +184,7 @@ def main():
     build_line("lvsres_series", [(10.0, 4.0), (50.0, 3.0)])
     build_line("lvsres_series_equal", [(10.0, 4.0), (50.0, 4.0)])
     build_line("lvsres_series_len", [(10.0, 4.0, 2.0), (50.0, 4.0, 3.0)])
+    build_line("lvsres_chain3", [(10.0, 4.0), (30.0, 4.0), (50.0, 4.0)])
     build_parallel()
     build_hier("lvsres_hier", True)
     build_hier("lvsres_hier_open", False)

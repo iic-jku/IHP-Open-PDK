@@ -91,7 +91,7 @@ This table summarizes the supported schematic-side device syntax used by the LVS
 - <a id="note-fd1"></a>`FD1`: Fixed devices compare only `m`. If `m` is omitted, it defaults to `1`.
 - <a id="note-r1"></a>`R1`: Poly resistors are 3-terminal devices (`N1 N2 SUB`).
 - <a id="note-r2"></a>`R2`: Poly-resistor netlists may also use `$SUB=<net>` and a bracketed model token such as `$[rhigh]`. The resistance value is not compared.
-- <a id="note-r3"></a>`R3`: Metal-resistor netlists accept either `w/l` or `width/length`. The mandatory `layer` parameter accepts `Metal1` through `Metal5`, `TopMetal1`, or `TopMetal2`. A bare `lvsres` is loaded as a deliberately unmatched device and produces a normal LVS violation. Within a layer `W` and `L` are compared, and the resistance value is not used for LVS matching. With the default series and parallel merging, resistors of one layer merge in parallel into one with the sum of their `W`, and in series only at equal `W` and `L` and across a node that connects nothing else, where their lengths add. A chain of equal resistors therefore also matches a single one of the total length, while two resistors that differ in `W` or `L` stay apart. In flat mode the extraction drops a resistor whose two ends a strap shorts, and the comparison then reports the shorter chain. `make test-LVS-lvsres-checks` holds these cases. Legacy `res_metal*` and `res_topmetal*` model names remain accepted on input, while extracted netlists always emit `lvsres layer=<metal>`.
+- <a id="note-r3"></a>`R3`: Metal-resistor netlists accept either `w/l` or `width/length`. The mandatory `layer` parameter accepts `Metal1` through `Metal5`, `TopMetal1`, or `TopMetal2`. A bare `lvsres` is loaded as a deliberately unmatched device and produces a normal LVS violation. Within a layer `W` and `L` are compared, and the resistance value is not used for LVS matching. `l` (or `length`) is required: without it the length reads as 0 and the device mismatches its layout. Resistors of one layer merge in parallel into one with the sum of their `W`, and never in series, so each `lvsres` of the layout needs its own in the schematic. A series merge would either join two lengths that tell leads apart or, at equal length only, depend on the order of the netlist. In flat mode the extraction drops a resistor whose two ends a strap shorts, and the comparison then reports the missing resistor. `make test-LVS-lvsres-checks` holds these cases. Legacy `res_metal*` and `res_topmetal*` model names remain accepted on input, while extracted netlists always emit `lvsres layer=<metal>`.
 - <a id="note-c1"></a>`C1`: `cap_cmim` compares `w/l`, `A/P`, and `m`. If `A/P` are missing they are derived from `W/L`.
 - <a id="note-c3"></a>`C3`: `rfcmim` compares `w/l`, `A/P`, `m`, and `wfeed`. If `A/P` are missing they are derived from `W/L`.
 - <a id="note-c4"></a>`C4`: `cap_cmomi` (interdigitated metal-oxide-metal, Metal1..Metal5) is matched topologically: `w`/`l` are non-primary (not compared, as for `cap_cmim`) and no `A`/`P` are set, so any 2-terminal `cap_cmomi` with the correct connectivity matches. Feed style `same` keeps the two stacked plates on distinct nets via per-metal pin connects. The capacitance value comes from the ngspice/Verilog-A model, not extraction.
@@ -195,14 +195,13 @@ The same idea for the metal resistor `lvsres`:
   make test-LVS-lvsres-checks
 ```
 
-18 cases (10 FAIL and 8 PASS) on TopMetal2 traces. They hold how `lvsres`
-devices of one layer combine before the comparison: in series only at equal
-`W` and `L` and only across a node that connects nothing else, in parallel
-whatever their `W` and `L`, with nets told apart by identity and not by name.
-Two passing cases record what the comparison does not check: a chain of two
-equal resistors matches one of the total length, and two resistors in
-parallel match one of the summed width. The cases compare the top-level pins,
-since LA and LB are told apart by nothing else. See note [`R3`](#note-r3).
+21 cases (12 FAIL and 9 PASS) on TopMetal2 traces. They hold how `lvsres`
+devices of one layer combine before the comparison: in parallel whatever
+their `W` and `L`, with nets told apart by identity and not by name, and never
+in series, also not in a chain of three listed in reverse order. One passing
+case records what the comparison does not check: two resistors in parallel
+match one of the summed width. The cases compare the top-level pins, since LA
+and LB are told apart by nothing else. See note [`R3`](#note-r3).
 
 The layouts are generated from the SG13_dev PCell:
 
