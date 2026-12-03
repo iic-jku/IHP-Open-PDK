@@ -83,9 +83,12 @@ class lvsres(DloGen):
         #
         #*************************************************************************
         # do not broke old pcell set origin as was.
-        body = dbCreateRect(self, MLayer, Box(0-l*0.5, 0, 0+l*0.5, w))
+        # The body is centred on the origin with its left edge on the grid and its right
+        # edge exactly l further, so a length of an odd number of grid steps keeps its value.
+        left = -GridFix(l*0.5)
+        body = dbCreateRect(self, MLayer, Box(left, 0, left+l, w))
         # recognition layer
-        body = dbCreateRect(self, RecLay, Box(0-l*0.5, 0, 0+l*0.5, w))
+        body = dbCreateRect(self, RecLay, Box(left, 0, left+l, w))
         resBbx = body.bbox
         dbCreateRect(self, MLayer, Box(resBbx.left-pinWid, resBbx.top, resBbx.right+pinWid, resBbx.bottom))
         
