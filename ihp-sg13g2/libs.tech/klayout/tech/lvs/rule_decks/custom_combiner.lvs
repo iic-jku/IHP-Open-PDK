@@ -55,6 +55,30 @@ module DeviceCombinerMethods
     same_po || diff_po
   end
 
+  # A helper function to check whether two devices sit between the same two nets
+  def parallel_nets(a, b, net1, net2)
+    a_net1 = a.net_for_terminal(net1)
+    a_net2 = a.net_for_terminal(net2)
+
+    return false unless a_net1 && a_net2
+
+    same_po = on_net(a_net1, b, net1) && on_net(a_net2, b, net2)
+    diff_po = on_net(a_net1, b, net2) && on_net(a_net2, b, net1)
+
+    same_po || diff_po
+  end
+
+  # A helper function to check whether terminal `term` of device `dev` sits on `net`.
+  # Nets are told apart by identity, not by name: two layout nets can carry the same
+  # label without being connected. The name only rules out most pairs cheaply.
+  def on_net(net, dev, term)
+    dev_net = dev.net_for_terminal(term)
+    return false unless dev_net && dev_net.expanded_name == net.expanded_name
+
+    net.each_terminal { |t| return true if t.device.id == dev.id && t.terminal_id == term }
+    false
+  end
+
   # A helper function to check whether two device connected in series
   def supp_series(a, b, net1, net2)
     return false unless SERIES_RES
@@ -202,6 +226,32 @@ class RESDeviceCombiner < RBA::GenericDeviceCombiner
     # Disconnect substrate terminal when present.
     b.disconnect_terminal(sub_term) if !b.device_class.terminal_id(sub_term).nil?
 
+    true
+  end
+end
+
+# Metal resistors (lvsres), merged in parallel only, with the parameters of KLayout's built-in
+# resistor combiner: W adds, and so does W/L. RES2 offers no series pairs, see there.
+class MetalResDeviceCombiner < RBA::GenericDeviceCombiner
+  include DeviceCombinerMethods
+
+  def combine_devices(a, b)
+    r_a, r_b = a.parameter('R'), b.parameter('R')
+    l_a, l_b = a.parameter('L'), b.parameter('L')
+    w_a, w_b = a.parameter('W'), b.parameter('W')
+
+    if PARALLEL_RES && parallel_nets(a, b, 0, 1)
+      a.set_parameter('R', r_a + r_b < 1e-10 ? 0.0 : r_a * r_b / (r_a + r_b))
+      a.set_parameter('W', w_a + w_b)
+      a.set_parameter('L', l_a < 1e-10 || l_b < 1e-10 ? 0.0 : (w_a + w_b) / (w_a / l_a + w_b / l_b))
+    else
+      return false
+    end
+    a.set_parameter('A', a.parameter('A') + b.parameter('A'))
+    a.set_parameter('P', a.parameter('P') + b.parameter('P'))
+
+    b.disconnect_terminal(0)
+    b.disconnect_terminal(1)
     true
   end
 end

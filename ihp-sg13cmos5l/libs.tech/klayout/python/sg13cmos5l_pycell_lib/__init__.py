@@ -77,6 +77,7 @@ moduleNames = [
         'chipText_code',       # Symlink - chipText
         
         'guard_ring_code',     # Symlink - standalone guard ring cell
+        'lvsres_code',         # Modified - lvsres metal resistor, M1-M4-TM1 stack
 ]
 
 def _setup_pythonpath_env() -> None:
