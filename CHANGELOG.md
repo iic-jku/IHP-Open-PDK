@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `NoFillerStack` PCell: initial version
 - `ptap1` PCell: initial version
 - `lvsres`: `ihp-sg13g2`: metal resistor PCell for KLayout and Xschem symbol, to split a net such as a coil into parts LVS can tell apart ([#1121](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1121))
+- `lvsres`: `ihp-sg13cmos5l`: the same metal resistor PCell and Xschem symbol on the five metals of SG13CMOS5L (Metal1 to Metal4, TopMetal1)
 - `lvsres`: `ihp-sg13g2`: the length is set per instance in the PCell and the Xschem symbol, instead of being fixed per layer, so that two resistors of equal width can be told apart. A schematic made with the old symbol has to state the drawn length in `l`
 - PDK modules: initial integration of PDK extensions in Xschem and KLayout
 
