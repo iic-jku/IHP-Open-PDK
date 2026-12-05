@@ -336,9 +336,17 @@ proc lvsres_drc {instance model layer r w l } {
         append res "->Allowed layers: [join $allowed_layers {, }]" \n
     }
   
-  # w and l go into the LVS netlist as they are, and LVS compares both with the layout
+  # w and l go into the LVS netlist as they are, and LVS compares both with the layout.
+  # A parameter name or an expression is left to the netlister and to LVS, as in res_drc.
   foreach {name value} [list w $w l $l] {
-    if {[catch {from_eng $value} v] || ![string is double -strict $v] || $v <= 0} {
+    if {$value eq {}} {
+      append res "$instance: ${name} is empty." \n
+      continue
+    }
+    if {[catch {from_eng $value} v] || ![string is double -strict $v]} {
+      continue
+    }
+    if {[catch {expr {$v > 0}} positive] || !$positive} {
       append res "$instance: ${name}=${value} is not a positive number." \n
     }
   }
