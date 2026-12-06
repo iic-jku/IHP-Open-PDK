@@ -150,3 +150,31 @@ proc svaricap_drc {instance symbol model w l Nx} {
 
   return $res
 }
+
+# IHP SG13CMOS5L lvsres layer, width and length checks
+proc lvsres_drc {instance model layer r w l} {
+  set res {}
+
+  set allowed_layers {Metal1 Metal2 Metal3 Metal4 TopMetal1}
+  if {[lsearch -exact -nocase $allowed_layers $layer] < 0} {
+    append res "$instance: invalid layer=${layer}." \n
+    append res "->Allowed layers: [join $allowed_layers {, }]" \n
+  }
+
+  # w and l go into the LVS netlist as they are, and LVS compares both with the layout.
+  # A parameter name or an expression is left to the netlister and to LVS, as in res_drc.
+  foreach {name value} [list w $w l $l] {
+    if {$value eq {}} {
+      append res "$instance: ${name} is empty." \n
+      continue
+    }
+    if {[catch {from_eng $value} v] || ![string is double -strict $v]} {
+      continue
+    }
+    if {[catch {expr {$v > 0}} positive] || !$positive} {
+      append res "$instance: ${name}=${value} is not a positive number." \n
+    }
+  }
+
+  return $res
+}

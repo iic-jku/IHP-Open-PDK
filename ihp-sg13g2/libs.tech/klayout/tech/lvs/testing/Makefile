@@ -79,6 +79,17 @@ test-LVS-cmomf-checks:
 	@bash testcases/manual_tests/cap_cmomf_checks/run_lvs.sh
 
 #=================================
+# ---- test-LVS-lvsres-checks ----
+#=================================
+
+# Same reasoning as the cmomi target above: explicit, so it does not fall
+# through to the test-LVS-% pattern rule.
+.ONESHELL:
+test-LVS-lvsres-checks:
+	@echo "========== SG13G2 lvsres LVS Checks =========="
+	@bash testcases/manual_tests/lvsres_checks/run_lvs.sh
+
+#=================================
 # -------- test-LVS-switch -------
 #=================================
 
@@ -118,6 +129,7 @@ help:
 	@echo "... test-LVS-SVS               (To run manual SVS regression: 1 PASS + 2 FAIL     )"
 	@echo "... test-LVS-cmomi-checks      (To run the cap_cmomi detection-limit checks      )"
 	@echo "... test-LVS-cmomf-checks      (To run the cap_cmomf detection-limit checks      )"
+	@echo "... test-LVS-lvsres-checks     (To run the lvsres series/parallel merge checks   )"
 	@echo "... test-LVS-switch            (To run simple LVS switching test                 )"
 	@echo "... test-LVS-<device>          (To run LVS for specific device group             )"
 	@echo "... list-devices               (To list all available device groups              )"

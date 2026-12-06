@@ -143,6 +143,13 @@ spiceprefix=X
 b=0
 m=1
 }
+C {sg13cmos5l_pr/lvsres.sym} 880 -1170 0 0 {name=R6
+w=5e-6
+l=1e-6
+spiceprefix=R
+layer=Metal1
+model=lvsres
+}
 C {sg13g2_pr/rsil.sym} 710 -1140 0 0 {name=R5
 w=0.5e-6
 l=0.5e-6

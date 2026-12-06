@@ -89,7 +89,7 @@ run_lvs.py [--layout=<layout_path>]
 
 - `--no_simplify`                     Disables simplification for both layout and schematic netlists.
 
-- `--no_series_res`                   Prevents simplification of series resistors for both layout and schematic.
+- `--no_series_res`                   Prevents simplification of series resistors for both layout and schematic. Metal resistors never merge in series.
 
 - `--no_parallel_res`                 Prevents simplification of parallel resistors for both layout and schematic.
 
@@ -117,7 +117,7 @@ run_lvs.py [--layout=<layout_path>]
 * When you use the `no_simplify` option to disable simplification, you can then use the `make_top_level_pins`, `purge`, `combine_devices`, and `purge_nets` options individually to fine-tune the behavior according to your needs.
 <br/>
 
-* Series resistors with identical parameters (except length) will combine into one resistor with the total length.
+* Series resistors with identical parameters (except length) will combine into one resistor with the total length, except metal resistors (`lvsres`, `res_metal1` to `res_topmetal2`), which merge only in parallel, so that each one in the layout needs its own in the schematic.
 <br/>
 
 * Parallel resistors will merge into a single resistor with the parameter `m` representing the number of parallel resistors, provided they share identical parameters.
