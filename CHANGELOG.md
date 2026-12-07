@@ -121,6 +121,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout LVS: parallel RF + plain fingers no longer merge under simplify. Previously this gave a false match, so some layouts may now fail LVS ([#1246](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1246))
 - KLayout LVS: `ihp-sg13g2`, `ihp-sg13cmos5l`: `sg13_moscap_n` and `sg13_moscap_p` closer than 3 µm, core to core, or with a GatPoly wire near their core, are extracted ([#1333](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1333))
 - KLayout LVS: fixed LVS testing regression (#1126)
+- Netgen LVS: the setup file ignores `mm_ok` on poly resistors and MOS devices. The Xschem SPICE netlist writes this Monte Carlo switch, the layout cannot have it, so Netgen reported property errors for every correct layout (sg13cmos5l)
 - LVS: fixed SBD under CMIM issue; added testcase ([#1030](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1030))
 - KLayout LVS: `ihp-sg13g2`: `rfcmim` gets its `wfeed` with Metal5 routes in child cells over its bottom plate, it was 0 ([#1334](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1334))
 - KLayout DRC: fixed CNT-A modular detection ([#887](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/887))
