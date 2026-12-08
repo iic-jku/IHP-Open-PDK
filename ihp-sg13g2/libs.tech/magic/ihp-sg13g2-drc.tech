@@ -37,8 +37,6 @@ drc
 	"Deep N-well spacing, same net < %d (NBL.b)"
  # spacing dnwell dnwell 3200 touching_illegal \
  #	"Deep N-well spacing, different net < %d (NBL.c)"
- spacing dnwell allnwell 2200 surround_ok \
-	"Deep N-well spacing to N-well < %d (NBL.d)"
  spacing dnwell allnactive 1000 surround_ok \
 	"Deep N-well spacing to N-diffusion < %d (NBL.e)"
  spacing dnwell allpactive 500 surround_ok \
@@ -49,6 +47,8 @@ drc
  # being considered part of the nwell for the purpose of checking DRC rules.
 
  variants (full)
+ cifmaxwidth dnwell_pwell_slot 0 bend_illegal \
+	"PWell width between Deep N-well and N-well < 2.2um (NBL.d)"
  cifmaxwidth dwell_overlap_of_active 0 bend_illegal \
 	"Deep N-well enclosure of N-diffusion in P-well < 1.24um (nmosi.b)"
  cifmaxwidth nwell_space_to_pwell_active 0 bend_illegal \
