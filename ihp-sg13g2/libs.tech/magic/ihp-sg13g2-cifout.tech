@@ -1029,6 +1029,20 @@ style drc
  and-not dnwell_shrink
  and-not nwell
 
+ # NBL.d asks for PWell width: a slot under 2.2um between the wells, near a deep N-well.
+ # Grown by less than half of 2.2um, so that a gap of exactly 2.2um stays open.
+ templayer nwell_or_dnwell nwell,obswell,pnp,isolbox
+ or dnwell
+
+ templayer pwell_slot nwell_or_dnwell
+ grow 1099
+ shrink 1099
+ and-not nwell_or_dnwell
+
+ templayer dnwell_pwell_slot dnwell
+ grow 2200
+ and pwell_slot
+
  # Find all transistor source/drain regions in pwell
  ## templayer nfet_in_pwell allnfets
  ## and active_in_pwell

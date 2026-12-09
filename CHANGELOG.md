@@ -150,6 +150,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Magic: fixed mimcap extraction ([#851](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/851), [#853](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/853))
 - Magic: fixed metal fill generation ([#881](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/881), [#908](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/908))
 - Magic: fixed LibreLane startup script incompatibility
+- `ihp-sg13g2`: Magic DRC checks `NBL.d` as the `PWell` width between `nBuLay` and `NWell`, so an `NWell` flush with an `nBuLay` edge is no longer flagged and a foreign `NWell` behind an overhang is ([#1341](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1341))
 
 #### PyCells
 - Isolbox PyCell: fixed `diode_layer` parameter evaluation ([#1071](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1071))
