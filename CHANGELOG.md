@@ -53,6 +53,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - GDSFactory: added README and integration guide ([#691](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/691))
 - LibreLane: standalone DRC support ([#728](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/728))
 - Added Schottky diode (`SBD`) symbol and documentation ([#682](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/682))
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: Xschem: 3-terminal variants `sg13_*mos3` of the eight MOS symbols, which take the bulk net from the `body` attribute (default `GND` for NMOS, `VDD` for PMOS) instead of a fourth pin
 - npn13G2 symbols: updated ([#902](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/902))
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: Magic: `read_io_gds.tcl` flattens the IO subcells that otherwise give false "can't abut" and "can't overlap" errors in 14 pad cells ([#1369](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1369))
 
