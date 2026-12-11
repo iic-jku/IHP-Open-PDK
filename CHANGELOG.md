@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout LVS: `--purge-devices` CLI parameter; `PURGE` conditional honored in `rfmos_model_mapping.lvs` ([#1105](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1105))
 - KLayout LVS: `ihp-sg13g2`, `ihp-sg13cmos5l`: `lvsres` metal resistor, read and written as `lvsres layer=<metal>` ([#1121](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1121))
 - KLayout LVS: hierarchical isolbox testcase ([#1420](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1420))
+- KLayout LVS: `npn_transformed` testcase for rotated/mirrored NPN devices ([#1427](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1427))
 
 #### SRAM
 - SRAM: automated cross-view validation
@@ -135,6 +136,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout DRC: fixed Metal density min/max values
 - Netgen LVS (SG13G2, SG13CMOS5L): parallel `sg13g2_antennanp` and `sg13cmos5l_antennanp` cells are merged as intended. The setups named them `*_antennap` and read an undefined `$cell`
 - KLayout LVS: `isolbox` diode is no longer promoted out of its subckt in deep mode ([#1420](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1420))
+- KLayout LVS: fixed swapped `we`/`le` parameters on rotated `npn13gG2` devices ([#1427](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1427))
 
 #### IO cells
 - `ihp-sg13cmos5l`: `sg13cmos5l_LevelDown` places `sg13cmos5l_SecondaryProtection` again instead of a copy named `sg13g2_SecondaryProtection`, so a hierarchical LVS can pair `sg13cmos5l_LevelDown` in a design that also uses `sg13cmos5l_IOPadAnalog`. The pins of `sg13cmos5l_SecondaryProtection` are labelled `plus`/`minus`, as in the CDL ([#1408](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1408))
