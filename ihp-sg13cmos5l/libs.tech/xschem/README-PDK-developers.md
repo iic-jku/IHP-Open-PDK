@@ -12,12 +12,8 @@ same for SG13CMOS5L
 
 # IO pad symbols (sg13cmos5l_io)
 
-The IO pad cells are renamed in CMOS5L (`sg13g2_IOPadIn` -> `sg13cmos5l_IOPadIn`,
-see `libs.ref/sg13cmos5l_io`). The symbols in `sg13cmos5l_io/` are therefore
-*renamed* symbolic links to the G2 symbols in `ihp-sg13g2/libs.tech/xschem/sg13g2_io/`:
-the drawing and pins are shared with G2, while xschem derives the netlisted
-subcircuit name (`@symname`) from the local file name, which matches the
-subcircuits in `libs.ref/sg13cmos5l_io/spice/sg13cmos5l_io.spi`.
+The IO cells of CMOS5L have their own Xschem symbols and schematics in `libs.ref/sg13cmos5l_io` (`sym/xschem`, `sch/xschem`), named `sg13cmos5l_<cell>` like the subcircuits of `libs.ref/sg13cmos5l_io/spice/sg13cmos5l_io.spice`.
+`xschemrc` puts `libs.ref/sg13cmos5l_io/sym/xschem` on the library path, so a schematic places a pad by its bare name, `sg13cmos5l_IOPad<cell>.sym`, as in SG13G2. The folder `sg13cmos5l_io/` here holds the IO gallery only.
 
 The corresponding testbench `tests/sg13cmos5l_IOPad_tb.sch` is a local copy of
 the G2 `sg13g2_tests/sg13g2_IOPad_tb.sch` adapted to the CMOS5L cell names and

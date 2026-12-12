@@ -88,4 +88,4 @@ C {sg13g2_tests/tran_moscap_n.sym} 520 -550 0 0 {name=x42}
 C {sg13g2_tests/tran_moscap_p.sym} 520 -510 0 0 {name=x43}
 C {sg13g2_tests/tran_cap_cmomi.sym} 520 -470 0 0 {name=x50}
 C {sg13g2_tests/tran_cap_cmomf.sym} 520 -430 0 0 {name=x51}
-C {sg13g2_tests/sg13g2_IOPad_tb.sym} 2545 -710 0 0 {name=x42}
+C {sg13g2_tests/sg13g2_IOPad_tb.sym} 2545 -710 0 0 {name=x52}
