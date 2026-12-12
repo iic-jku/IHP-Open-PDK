@@ -95,6 +95,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Qucs-S: individual XMLs for standard cells ([#904](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/904))
 - Xschem: improved evaluation precision ([#907](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/907))
 - Parallelization improvements in simulation scripts ([#629](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/629))
+- Xschem: `ihp-sg13cmos5l`: the standard-cell test sheets `IHP130_stdcells`, `digitest` and `tran_inv` move from `libs.tech/xschem/sg13cmos5l_stdcells` to `libs.tech/xschem/sg13cmos5l_test_stdcells`, place the cells by their bare names and appear on the start page under STANDARD CELLS, as in `ihp-sg13g2`. The links in `sg13cmos5l_stdcells` stay, so `sg13cmos5l_stdcells/<cell>.sym` still resolves
 
 ### Deprecated
 

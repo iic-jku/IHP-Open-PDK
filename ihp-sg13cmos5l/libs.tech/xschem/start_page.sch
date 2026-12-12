@@ -32,6 +32,7 @@ T {Simulation skeleton for ngspice} 1190 -780 0 0 0.4 0.4 {}
 T {Simulation skeleton for xyce} 1190 -470 0 0 0.4 0.4 {}
 T {Ctrl-Click to execute launcher} 440 -180 0 0 0.3 0.3 {layer=11}
 T {.save file can be created with IHP->"Create FET .save file"} 440 -160 0 0 0.3 0.3 {layer=11}
+T {STANDARD CELLS} 70 -700 0 0 0.6 0.6 {}
 T {DEVICE GALLERY} 70 -1030 0 0 0.6 0.6 {}
 T {NGSPICE+Xyce testcases} 70 -920 0 0 0.6 0.6 {}
 C {devices/title.sym} 160 -30 0 0 {name=l5 author="Copyright 2025 IHP PDK Authors"}
@@ -135,5 +136,6 @@ op
 write <filename>.raw
 .endc
 "}
+C {sg13cmos5l_test_stdcells/IHP130_stdcells.sym} 200 -650 0 0 {name=x4}
 C {sg13cmos5l_pr/gallery.sym} 200 -980 0 0 {name=x1}
 C {tests/IHP_testcases.sym} 200 -870 0 0 {name=x2}
