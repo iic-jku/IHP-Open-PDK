@@ -99,9 +99,9 @@ N 90 510 150 510 {
 lab=#net11}
 N 90 530 150 530 {
 lab=#net12}
-C {sg13cmos5l_stdcells/sg13cmos5l_dlhq_1.sym} 0 0 0 0 {name=x1 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
-C {sg13cmos5l_stdcells/sg13cmos5l_dlhr_1.sym} 0 110 0 0 {name=x2 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
-C {sg13cmos5l_stdcells/sg13cmos5l_dfrbp_1.sym} 0 220 0 0 {name=x3 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
-C {sg13cmos5l_stdcells/sg13cmos5l_dlhrq_1.sym} 0 330 0 0 {name=x4 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
-C {sg13cmos5l_stdcells/sg13cmos5l_dllrq_1.sym} 0 430 0 0 {name=x5 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
-C {sg13cmos5l_stdcells/sg13cmos5l_dllr_1.sym} 0 530 0 0 {name=x6 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
+C {sg13cmos5l_dlhq_1.sym} 0 0 0 0 {name=x1 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
+C {sg13cmos5l_dlhr_1.sym} 0 110 0 0 {name=x2 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
+C {sg13cmos5l_dfrbp_1.sym} 0 220 0 0 {name=x3 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
+C {sg13cmos5l_dlhrq_1.sym} 0 330 0 0 {name=x4 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
+C {sg13cmos5l_dllrq_1.sym} 0 430 0 0 {name=x5 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
+C {sg13cmos5l_dllr_1.sym} 0 530 0 0 {name=x6 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sg13cmos5l_ }
