@@ -68,5 +68,5 @@ tclcommand="xschem raw_read $netlist_dir/tran_logic_not.raw tran"
 }
 C {devices/lab_pin.sym} -200 -30 0 0 {name=p1 sig_type=std_logic lab=in}
 C {devices/lab_pin.sym} 60 -30 2 0 {name=p2 sig_type=std_logic lab=out}
-C {sg13cmos5l_stdcells/sg13cmos5l_inv_1.sym} -100 -30 0 0 {name=x1 VDD=VDD VSS=VSS prefix=sg13cmos5l_ }
+C {sg13cmos5l_inv_1.sym} -100 -30 0 0 {name=x1 VDD=VDD VSS=VSS prefix=sg13cmos5l_ }
 C {devices/parax_cap.sym} 0 10 0 0 {name=C1 gnd=GND value=4f m=1}
