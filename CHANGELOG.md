@@ -137,6 +137,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout LVS: `ihp-sg13g2`: `rfcmim` gets its `wfeed` with Metal5 routes in child cells over its bottom plate, it was 0 ([#1334](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1334))
 - KLayout DRC: fixed CNT-A modular detection ([#887](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/887))
 - KLayout DRC: fixed filler space/notch violations ([#924](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/924))
+- `ihp-sg13g2`: KLayout LVS in deep mode removes subcircuit pins whose net reaches nothing in any parent instance, such as an isolated pwell internal to its cell, which failed LVS two or more levels below the top ([#1428](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1428))
 - KLayout DRC: fixed Metal density min/max values
 - Netgen LVS (SG13G2, SG13CMOS5L): parallel `sg13g2_antennanp` and `sg13cmos5l_antennanp` cells are merged as intended. The setups named them `*_antennap` and read an undefined `$cell`
 - KLayout LVS: `isolbox` diode is no longer promoted out of its subckt in deep mode ([#1420](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1420))
