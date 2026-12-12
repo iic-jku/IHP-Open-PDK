@@ -13,5 +13,5 @@ module tb_esd_nmos_cl_dc(Vin1, Vin2);
     nmoscl_2 #(.m(m), .l(0.36u), .w(168u), .rfmode(rfmode)) XD1(gnd, Vin1);
 
     idc #(.dc(ib)) I1(gnd, Vin2);
-    nmoscl_4 #(.m(m), .l(0.36u), .w(168u), .rfmode(rfmode)) XD2(gnd, Vin2);
+    nmoscl_4 #(.m(m), .l(0.36u), .w(336u), .rfmode(rfmode)) XD2(gnd, Vin2);
 endmodule
