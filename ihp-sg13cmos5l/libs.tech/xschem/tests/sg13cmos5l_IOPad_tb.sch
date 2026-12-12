@@ -52,11 +52,11 @@ N 680 -2800 680 -2780 {lab=GND}
 N 680 -3090 680 -3070 {lab=padres1}
 N 680 -3010 680 -2990 {lab=GND}
 N 600 -3090 680 -3090 {lab=padres1}
-N 680 -3230 680 -3210 {lab=pad1}
+N 680 -3230 680 -3210 {lab=padbare1}
 N 680 -3150 680 -3130 {lab=GND}
-N 600 -3190 650 -3190 {lab=pad1}
-N 650 -3230 650 -3190 {lab=pad1}
-N 650 -3230 680 -3230 {lab=pad1}
+N 600 -3190 650 -3190 {lab=padbare1}
+N 650 -3230 650 -3190 {lab=padbare1}
+N 650 -3230 680 -3230 {lab=padbare1}
 N 100 -2970 360 -2970 {lab=p2c1_pad}
 N 100 -3180 350 -3180 {lab=pad1}
 N 590 -3320 590 -320 {lab=VSS1V5}
@@ -135,7 +135,8 @@ C {vsource.sym} 100 -740 0 0 {name=V3 value=-0.05 savecurrent=false}
 C {gnd.sym} 100 -3080 0 0 {name=l3 lab=GND}
 C {vsource.sym} 100 -3130 0 0 {name=V4 value=1.5 savecurrent=false}
 C {lab_wire.sym} 610 -3090 0 1 {name=p5 sig_type=std_logic lab=padres1}
-C {lab_wire.sym} 610 -3190 0 1 {name=p6 sig_type=std_logic lab=pad1}
+C {lab_wire.sym} 610 -3190 0 1 {name=p6 sig_type=std_logic lab=padbare1}
+C {lab_wire.sym} 220 -3180 0 0 {name=p30 sig_type=std_logic lab=pad1}
 C {gnd.sym} 680 -2780 0 0 {name=l6 lab=GND}
 C {gnd.sym} 100 -2870 0 0 {name=l7 lab=GND}
 C {vsource.sym} 100 -2920 0 0 {name=V5 value=3.3 savecurrent=false}
@@ -189,15 +190,15 @@ w=0.78e-6
 l=0.78e-6
 }
 C {gnd.sym} 680 -260 0 0 {name=l8 lab=GND}
-C {sg13cmos5l_io/sg13cmos5l_IOPadAnalog.sym} 250 -3290 1 0 {name=x1}
-C {sg13cmos5l_io/sg13cmos5l_IOPadIn.sym} 250 -3080 1 0 {name=x2}
-C {sg13cmos5l_io/sg13cmos5l_IOPadIOVdd.sym} 250 -980 1 0 {name=x3}
-C {sg13cmos5l_io/sg13cmos5l_IOPadIOVss.sym} 250 -770 1 0 {name=x4}
-C {sg13cmos5l_io/sg13cmos5l_IOPadOut4mA.sym} 250 -1610 1 0 {name=x5}
-C {sg13cmos5l_io/sg13cmos5l_IOPadVdd.sym} 250 -560 1 0 {name=x6}
-C {sg13cmos5l_io/sg13cmos5l_IOPadVss.sym} 250 -350 1 0 {name=x7}
-C {sg13cmos5l_io/sg13cmos5l_IOPadOut16mA.sym} 250 -1400 1 0 {name=x8}
-C {sg13cmos5l_io/sg13cmos5l_IOPadOut30mA.sym} 250 -1190 1 0 {name=x9}
+C {sg13cmos5l_IOPadAnalog.sym} 250 -3290 1 0 {name=x1}
+C {sg13cmos5l_IOPadIn.sym} 250 -3080 1 0 {name=x2}
+C {sg13cmos5l_IOPadIOVdd.sym} 250 -980 1 0 {name=x3}
+C {sg13cmos5l_IOPadIOVss.sym} 250 -770 1 0 {name=x4}
+C {sg13cmos5l_IOPadOut4mA.sym} 250 -1610 1 0 {name=x5}
+C {sg13cmos5l_IOPadVdd.sym} 250 -560 1 0 {name=x6}
+C {sg13cmos5l_IOPadVss.sym} 250 -350 1 0 {name=x7}
+C {sg13cmos5l_IOPadOut16mA.sym} 250 -1400 1 0 {name=x8}
+C {sg13cmos5l_IOPadOut30mA.sym} 250 -1190 1 0 {name=x9}
 C {gnd.sym} 680 -2990 0 0 {name=l4 lab=GND}
 C {res.sym} 680 -3040 0 0 {name=R2
 value=100k
@@ -210,12 +211,12 @@ value=100k
 footprint=1206
 device=resistor
 m=1}
-C {sg13cmos5l_io/sg13cmos5l_IOPadInOut30mA.sym} 250 -2450 1 0 {name=x10}
-C {sg13cmos5l_io/sg13cmos5l_IOPadInOut16mA.sym} 250 -2660 1 0 {name=x11}
-C {sg13cmos5l_io/sg13cmos5l_IOPadInOut4mA.sym} 250 -2870 1 0 {name=x12}
-C {sg13cmos5l_io/sg13cmos5l_IOPadTriOut30mA.sym} 250 -1820 1 0 {name=x13}
-C {sg13cmos5l_io/sg13cmos5l_IOPadTriOut16mA.sym} 250 -2030 1 0 {name=x14}
-C {sg13cmos5l_io/sg13cmos5l_IOPadTriOut4mA.sym} 250 -2240 1 0 {name=x15}
+C {sg13cmos5l_IOPadInOut30mA.sym} 250 -2450 1 0 {name=x10}
+C {sg13cmos5l_IOPadInOut16mA.sym} 250 -2660 1 0 {name=x11}
+C {sg13cmos5l_IOPadInOut4mA.sym} 250 -2870 1 0 {name=x12}
+C {sg13cmos5l_IOPadTriOut30mA.sym} 250 -1820 1 0 {name=x13}
+C {sg13cmos5l_IOPadTriOut16mA.sym} 250 -2030 1 0 {name=x14}
+C {sg13cmos5l_IOPadTriOut4mA.sym} 250 -2240 1 0 {name=x15}
 C {gnd.sym} 680 -1530 0 0 {name=l11 lab=GND}
 C {vsource.sym} 680 -1580 0 0 {name=V6 value=1.5 savecurrent=false}
 C {lab_wire.sym} 640 -1630 0 1 {name=p9 sig_type=std_logic lab=c2p4}
@@ -322,7 +323,7 @@ write sg13cmos5l_IOPad_tb.raw
 plot VDD3V3 VSS3V3 VDD1V5 VSS1V5
 
 * Analog
-plot pad1 padres1
+plot pad1 padbare1 padres1
 
 * In
 plot p2c1 p2c1_pad
@@ -362,11 +363,3 @@ value="
 .lib $::MODELS_NGSPICE/cornerCAP.lib cap_typ
 .lib $::MODELS_NGSPICE/cornerDIO.lib dio_tt
 "}
-C {code_shown.sym} 840 -430 0 0 {name=PAD_MODELS
-only_toplevel=true
-value="tcleval(
-.include $::MODELS_NGSPICE/diodes.lib
-.include $::PDK_ROOT/$::PDK/libs.ref/sg13cmos5l_io/spice/sg13cmos5l_io.spi
-)"
-spice_ignore=false
-      }

@@ -64,4 +64,4 @@ C {tests/tran_moscap_n.sym} 520 -570 0 0 {name=x3}
 C {tests/tran_moscap_p.sym} 520 -530 0 0 {name=x4}
 C {tests/tran_cap_cmomi.sym} 520 -490 0 0 {name=x50}
 C {tests/tran_cap_cmomf.sym} 520 -450 0 0 {name=x51}
-C {tests/sg13cmos5l_IOPad_tb.sym} 1880 -690 0 0 {name=x35}
+C {tests/sg13cmos5l_IOPad_tb.sym} 1880 -690 0 0 {name=x52}
