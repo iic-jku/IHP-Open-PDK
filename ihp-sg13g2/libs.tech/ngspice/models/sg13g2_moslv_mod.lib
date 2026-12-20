@@ -252,15 +252,10 @@
 .endif
 .ends nmoscl_2
 
+* nmoscl_4 has twice the gate fingers of nmoscl_2 and is modelled as two of them with half its w, as, ad, pd and ps
 .subckt nmoscl_4  VDD VSS
-+ l=0.36u w=168u m=1 ng=1 trise=0 as = 114e-12  ad = 114e-12 pd = 672u ps = 672u rfmode=0 pre_layout=1
-.include sg13g2_moslv_parm.lib
-
-.if (rfmode == 0)
-    Nsg13_lv_pmos VDD VSS VSS VSS nmoscl_psp w='w' l='l' nf='ng' as='as' ad='ad' pd='pd' ps='ps' mult='m'  dta=trise ngcon=2
-.else
-    Nsg13_lv_pmos VDD VSS VSS VSS nmoscl_psp_rf w='w' l='l' nf='ng' as='as' ad='ad' pd='pd' ps='ps' mult='m'  dta=trise ngcon=2
-.endif
++ l=0.36u w=336u m=1 ng=1 trise=0 as = 114e-12  ad = 114e-12 pd = 672u ps = 672u rfmode=0 pre_layout=1
+X1 VDD VSS nmoscl_2 l='l' w='w/2' m='2*m' ng='ng' trise='trise' as='as/2' ad='ad/2' pd='pd/2' ps='ps/2' rfmode='rfmode' pre_layout='pre_layout'
 .ends nmoscl_4
 
 *****************************************************************
