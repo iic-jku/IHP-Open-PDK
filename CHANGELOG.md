@@ -137,6 +137,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: RF MOS PCells now create exactly one rectangle per S, D, G and optional TIE pin, removing their remaining overlapping pin copies.
 
 #### LVS / DRC
+- The `ihp-sg13cmos5l` KLayout main DRC deck now honors rule overrides supplied with `--drc_json` ([#1162](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1162)).
 - KLayout LVS: `ihp-sg13g2`: `schottky_nbl1` inside a closed p-tap ring around more devices, such as a sealring or a block guard ring, no longer shorts the nets inside, also where p-tap joins its own ring to that ring or to another diode ring. Its substrate region was the extent of that ring, and every contact inside joined the substrate net, on a chip with a sealring into a single net
 - Netgen LVS: the setup file ignores `mm_ok`. The Xschem SPICE netlist writes this Monte Carlo switch, the layout cannot have it, so Netgen reported property errors for every correct layout (sg13g2)
 - Netgen LVS: ignore `wfeed` on `cap_rfcmim` and match HBT device names case-insensitively (`npn13G2`, `npn13G2l`, `npn13G2v`) in `ihp-sg13g2_setup.tcl` ([#1326](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1326)) (`ihp-sg13g2`)
