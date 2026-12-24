@@ -1294,8 +1294,9 @@ class DRC::DRCLayer
 
     def ext_enlarge_inside(other, distance, step)
         num_steps = (distance / step + 0.5).to_i
-        # size_inside runs all size and AND steps in one operation
-        enlarged_layer = self.sized(num_steps * step, @engine.acute_limit, @engine.size_inside(other), @engine.steps(num_steps))
+        # size_inside runs all size and AND steps in one operation. In deep mode it returns overlapping fragments, and
+        # interacting would then select single fragments, so merge them to whole polygons.
+        enlarged_layer = self.sized(num_steps * step, @engine.acute_limit, @engine.size_inside(other), @engine.steps(num_steps)).merged
         rest = distance - num_steps * step
         if rest > 1.dbu
             enlarged_layer = enlarged_layer.sized(rest, @engine.acute_limit) & other
