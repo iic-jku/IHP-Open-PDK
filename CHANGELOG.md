@@ -38,6 +38,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout LVS: `ihp-sg13g2`, `ihp-sg13cmos5l`: `lvsres` metal resistor, read and written as `lvsres layer=<metal>` ([#1121](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1121))
 - KLayout LVS: hierarchical isolbox testcase ([#1420](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1420))
 - KLayout LVS: `npn_transformed` testcase for rotated/mirrored NPN devices ([#1427](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1427))
+- Magic/Netgen: `ihp-sg13g2`: `cap_cmomi` and `cap_cmomf` device generators, and extraction to their device models, also of the KLayout PCells `cmomi` and `cmomf` with Magic 8.3.720 or newer
 
 #### SRAM
 - SRAM: automated cross-view validation
