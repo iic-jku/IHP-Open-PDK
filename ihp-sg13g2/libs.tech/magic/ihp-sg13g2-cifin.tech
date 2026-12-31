@@ -285,17 +285,24 @@ style  sg13g2 variants ()
  and CONT
  labels DIFFMASK
 
+ # Antenna diodes are the same device with and without thick oxide.
+ # Keep the oxide as a mask hint, so that it is written back to GDS.
+ templayer hvdiodearea DIODE
+ and-not schottkyarea
+ and THKOX,hvcheck
+ mask-hints THKOX
+
  layer ndiode DIFF
  and-not NSDBLOCK
  and DIODE
  and-not NWELL,nwelcheck
  and-not POLY
  and-not PSD
- and-not THKOX,hvcheck
+ and-not schottkyarea
 
  templayer ndiodearea DIODE
  and-not NSDBLOCK
- and-not THKOX,hvcheck
+ and-not schottkyarea
  and-not NWELL,nwelcheck
  copyup DIODE
 
@@ -331,13 +338,13 @@ style  sg13g2 variants ()
  layer pdiode DIFF
  and PSD
  and-not POLY
- and-not THKOX,hvcheck
+ and-not schottkyarea
  and DIODE
  labels DIFF
 
  templayer pdiodearea DIODE
  and PSD
- and-not THKOX,hvcheck
+ and-not schottkyarea
  copyup DIODE,PSD
 
  templayer isoarea NSDBLOCK
@@ -773,7 +780,7 @@ style  sg13g2 variants ()
  and-not NWELL,nwelcheck
  and-not POLY
  and-not PSD
- and-not THKOX,hvcheck
+ and-not schottkyarea
 
  layer ndic ndicbase
  grow 85
@@ -791,7 +798,7 @@ style  sg13g2 variants ()
  and PSD
  and DIODE
  and-not POLY
- and-not THKOX,hvcheck
+ and-not schottkyarea
 
  layer pdic pdicbase
  grow 85
@@ -809,6 +816,7 @@ style  sg13g2 variants ()
  and-not NSDBLOCK
  and-not NWELL,nwelcheck
  and THKOX,hvcheck
+ and-not ndiodearea
 
  layer hvndc hvndcbase
  grow 85
@@ -828,6 +836,7 @@ style  sg13g2 variants ()
  and-not vararea
  and NWELL,nwelcheck
  and THKOX,hvcheck
+ and-not pdiodearea
 
  templayer hvntapbase hvnscbase
  and hvntaparea
@@ -858,6 +867,7 @@ style  sg13g2 variants ()
  and PSD
  and NWELL,nwelcheck
  and THKOX,hvcheck
+ and-not pdiodearea
 
  layer hvpdc hvpdcbase
  grow 85
@@ -874,6 +884,7 @@ style  sg13g2 variants ()
  and DIFF
  and PSD
  and THKOX,hvcheck
+ and-not pdiodearea
 
  layer hvpdc hvpdcnowell
  grow 85
@@ -1113,7 +1124,7 @@ style  sg13g2 variants ()
  and DIFF
  and-not NWELL,nwelcheck
  and-not PSD
- and-not THKOX,hvcheck
+ and-not schottkyarea
 
  layer ndic ndiccopy
  grow 85
@@ -1128,7 +1139,7 @@ style  sg13g2 variants ()
  and DIODE
  and DIFF
  and PSD
- and-not THKOX,hvcheck
+ and-not schottkyarea
 
  layer pdic pdiccopy
  grow 85
