@@ -153,10 +153,10 @@ fail, and the cases that record a limitation, live in a separate suite:
   make test-LVS-cmomi-checks
 ```
 
-Each of its 11 cases declares the verdict it expects (2 FAIL, 2 ERROR and 7
+Each of its 13 cases declares the verdict it expects (2 FAIL, 3 ERROR and 8
 PASS), and the suite fails if any case stops behaving the way it is recorded to
 behave. ERROR means the extractor rejected the layout and the run aborted before
-any comparison. The seven passing cases are as load bearing as the rest: they
+any comparison. The eight passing cases are as load bearing as the rest: they
 record what `cap_cmomi` matching does *not* check, which would otherwise only be
 visible by reading the rule decks. See note [`C4`](#note-c4).
 
@@ -168,12 +168,13 @@ The same idea for the fringe capacitor:
   make test-LVS-cmomf-checks
 ```
 
-13 cases (2 FAIL, 2 ERROR and 9 PASS). Most of them mirror the cmomi suite,
+15 cases (3 FAIL, 3 ERROR and 9 PASS). Most of them mirror the cmomi suite,
 because both devices go through the same extractor and the same device class.
 Four have no counterpart there: a mirrored placement, which is what the terminal
 equivalence exists for; one cap of each kind side by side, holding the marker
 split; a shorted device, which reports as a missing one; and a deep-mode
-hierarchy that passes having compared nothing. See note [`C5`](#note-c5).
+hierarchy, once with a missing device and once wired to the top. See note
+[`C5`](#note-c5).
 
 The layouts for both suites, and the `cap_devices/` testcases they came with,
 are generated from the SG13_dev PCells rather than drawn by hand. The one

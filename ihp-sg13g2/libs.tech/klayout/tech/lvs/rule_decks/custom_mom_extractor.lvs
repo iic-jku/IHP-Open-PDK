@@ -94,6 +94,17 @@ class CapMomExtractor < RBA::GenericDeviceExtractor
         reg.each { |p| ports << [p, lidx] }
       end
 
+      # In deep mode a pin that the parent cell draws on a port is a shape of its
+      # own, so merge the shapes before counting them again. Only under a single
+      # marker: a pin strap across two devices with touching markers would
+      # otherwise turn their four ports into two, and one device would be lost.
+      if ports.size != 2 && dev_mk.count == 1
+        ports = []
+        metal_ports.each do |lidx, reg|
+          reg.merged.each { |p| ports << [p, lidx] }
+        end
+      end
+
       # A well-formed device places exactly two MkPins under the marker.
       # Skip anything else instead of silently picking the two extreme ports.
       #
