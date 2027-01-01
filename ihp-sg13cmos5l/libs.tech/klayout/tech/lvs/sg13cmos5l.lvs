@@ -332,6 +332,9 @@ else
   # already carry the exclusion; Metal3 and Metal4 do not, since on that stack
   # they are ordinary routing.
   ind_cross_con = [metal4_con.not(ind_drw), metal3_con.not(ind_drw)]
+  ind_metals    = [topmetal1_drw, metal4_drw, metal3_drw, metal2_drw, metal1_drw]
+  ind_vias      = [topvia1_drw, via3_drw, via2_drw, via1_drw]
+  ind_coil_metals = 3
 
   #==================================
   # ------ MOSFET DERIVATIONS -------

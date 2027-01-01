@@ -1,0 +1,8 @@
+* Two-turn inductors, the same netlist for the right and the open layouts
+.SUBCKT ind2 LA LB sub
+L1 LA LB sub inductor w=2u s=2.1u d=25.85u nr_r=2
+.ENDS
+
+.SUBCKT ind3 LA LC LB sub
+L1 LA LC LB sub inductor3 w=2u s=2.1u d=25.85u nr_r=2
+.ENDS
