@@ -171,12 +171,17 @@ xdnwpsub NWell bn ddnwpsub l='l' w='w'
 +pws=pw/scaling
 +aws=aw/(scaling*scaling)
 
-dinner isosub NWell dinner_mod area=mf*aws pj=0
-dinneredge isosub NWell dinneredge_mod area=mf*pws pj=mf*pws
+* off: start the operating point with these diodes at 0 V. From the default start the
+* solver can overshoot into the steep breakdown and report a wrong result as converged.
+dinner isosub NWell dinner_mod area=mf*aws pj=0 off
+dinneredge isosub NWell dinneredge_mod area=mf*pws pj=mf*pws off
 dinrevl NWell isosub dinrevl_mod area=mf*aws pj=0
 dinrevlside NWell isosub dinrevlside_mod area=mf*pws pj=0
 dinrevh NWell isosub dinrevh_mod area=mf*aws pj=0
-dincaparea isosub NWell dincaparea_mod area=mf*aws pj=mf*pws-3
+dincaparea isosub NWell dincaparea_mod area=mf*aws pj=0
+* Sidewall capacitance as a diode of its own. With cjsw and php in one model the charge
+* jumps at 0.5*php in ngspice up to version 47, and a transient run can stop there.
+dincapside isosub NWell dincapside_mod area=mf*pws-3 pj=0
 
 .model dinner_mod d tnom=27 level=3 tlevc=0 tlev=2 eg=1.11
 +is=1.5e-19
@@ -207,11 +212,14 @@ dincaparea isosub NWell dincaparea_mod area=mf*aws pj=mf*pws-3
 .model dincaparea_mod d tnom=27 level=1 tlevc=0 tlev=2 eg=1.11
 +is=1e-25
 +cj=967.2e-18
-+cjsw=436e-18
 +mj=0.3436
-+mjsw=0.3234
 +vj=0.7312
-+php=0.7036
+
+.model dincapside_mod d tnom=27 level=1 tlevc=0 tlev=2 eg=1.11
++is=1e-25
++cj=436e-18
++mj=0.3234
++vj=0.7036
 
 .model dinneredge_mod d tnom=27 level=3 tlevc=0 tlev=2 eg=1.11 ns=1
 +is=3.89e-20
@@ -244,12 +252,13 @@ dincaparea isosub NWell dincaparea_mod area=mf*aws pj=mf*pws-3
 +pbs=pb/scaling
 +abus=ab/(scaling*scaling)
 
-douter bn NWell dsub_mod area=mf*abus pj=0
+* off: see dpwdnw
+douter bn NWell dsub_mod area=mf*abus pj=0 off
 
 .if (xds<0.6)
-   douteredge0 bn NWell dsubedge0_mod area=mf*pbs pj=mf*pbs
+   douteredge0 bn NWell dsubedge0_mod area=mf*pbs pj=mf*pbs off
 .else
-   douteredgexds bn NWell dsubedgexds_mod area=mf*pbs pj=mf*pbs
+   douteredgexds bn NWell dsubedgexds_mod area=mf*pbs pj=mf*pbs off
 .endif
 
 doutcapcorner bn NWell doutcapcorner_mod area=1.0e-10 pj=mf*14.4
