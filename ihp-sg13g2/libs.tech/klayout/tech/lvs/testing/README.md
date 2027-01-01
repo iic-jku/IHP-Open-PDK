@@ -54,18 +54,18 @@ This table summarizes the supported schematic-side device syntax used by the LVS
 | **Diode** | `dantenna` | `D1 A C dantenna w=780n l=780n a=608.4f p=3.12u m=1` | `A`, `P`, `m` | [`D1`](#note-d1) | [CDL](./testcases/unit/diode_devices/netlist/dantenna.cdl) / [GDS](./testcases/unit/diode_devices/layout/dantenna.gds) |
 |  | `dpantenna` | `D1 A C dpantenna w=780n l=780n a=608.4f p=3.12u m=1` | `A`, `P`, `m` | [`D1`](#note-d1) | [CDL](./testcases/unit/diode_devices/netlist/dpantenna.cdl) / [GDS](./testcases/unit/diode_devices/layout/dpantenna.gds) |
 |  | `schottky_nbl1` | `D1 A C SUB schottky_nbl1 m=1` | `m` | [`FD1`](#note-fd1) | [CDL](./testcases/unit/diode_devices/netlist/schottky_nbl1.cdl) / [GDS](./testcases/unit/diode_devices/layout/schottky_nbl1.gds) |
-|  | `isolbox` | `D1 S I Bn isolbox l=6.0u w=6.0u` | `a`, `p` | [`I1`](#note-i1) | [CDL](./testcases/unit/diode_devices/netlist/isolbox.cdl) / [GDS](./testcases/unit/diode_devices/layout/isolbox.gds) |
+|  | `isolbox` | `D1 S I Bn isolbox l=6.0u w=6.0u` | `a`, `p`, `m` | [`I1`](#note-i1), [`P1`](#note-p1) | [CDL](./testcases/unit/diode_devices/netlist/isolbox.cdl) / [GDS](./testcases/unit/diode_devices/layout/isolbox.gds) |
 | **Resistor** | `rsil` | `R1 N1 N2 SUB rsil w=0.5u l=0.5u m=1`<br>`or`<br>`R1 N1 N2 3.1583k $SUB=sub! $[rsil] w=0.5e-6 l=0.96e-6 ` | `w`, `l`, `ps`, `m` | [`R1`](#note-r1), [`R2`](#note-r2) | [CDL](./testcases/unit/res_devices/netlist/rsil.cdl) / [GDS](./testcases/unit/res_devices/layout/rsil.gds) |
 |  | `rppd` | `R1 N1 N2 SUB rppd w=0.5u l=0.5u b=0 m=1`<br>`or`<br>`R1 N1 N2 3.1583k $SUB=sub! $[rppd] w=0.5e-6 l=0.96e-6 b=0` | `w`, `l`, `ps`, `b`, `m` | [`R1`](#note-r1), [`R2`](#note-r2) | [CDL](./testcases/unit/res_devices/netlist/rppd.cdl) / [GDS](./testcases/unit/res_devices/layout/rppd.gds) |
 |  | `rhigh` | `R1 N1 N2 SUB rhigh w=0.5u l=0.96u b=0 m=1`<br>`or`<br>`R1 N1 N2 3.1583k $SUB=sub! $[rhigh] w=0.5e-6 l=0.96e-6 b=0` | `w`, `l`, `ps`, `b`, `m` | [`R1`](#note-r1), [`R2`](#note-r2) | [CDL](./testcases/unit/res_devices/netlist/rhigh.cdl) / [GDS](./testcases/unit/res_devices/layout/rhigh.gds) |
 |  | `lvsres` | `R1 N1 N2 lvsres layer=Metal1 l=1u w=5u R=20k`<br>`or`<br>`R1 N1 N2 20k $[lvsres] layer=Metal1 l=1u w=5u` | `layer`, `W`, `L` | [`R3`](#note-r3) | [CDL](./testcases/unit/res_devices/netlist/res_metal1.cdl) / [GDS](./testcases/unit/res_devices/layout/res_metal1.gds) |
 | **Capacitor** | `cap_cmim` | `C1 PLUS MINUS cap_cmim w=6.99u l=6.99u m=1 C=74.620f`<br>`or`<br>`C1 PLUS MINUS 74.620f $[cap_cmim] w=6.99u l=6.99u m=1` | `w`, `l`, `m`, `A`, `P` | [`C1`](#note-c1) | [CDL](./testcases/unit/cap_devices/netlist/cap_cmim.cdl) / [GDS](./testcases/unit/cap_devices/layout/cap_cmim.gds) |
 |  | `rfcmim` | `C1 N1 N2 SUB rfcmim w=7u l=7u wfeed=3u m=1 C=74.823f` | `w`, `l`, `m`, `A`, `P`, `wfeed` | [`C3`](#note-c3) | [CDL](./testcases/unit/cap_devices/netlist/rfcmim.cdl) / [GDS](./testcases/unit/cap_devices/layout/rfcmim.gds) |
-|  | `sg13_hv_svaricap` | `C1 G1 W G2 SUB sg13_hv_svaricap l=0.3u w=3.74u Nx=1` | `w`, `l`, `Nx` | - | [CDL](./testcases/unit/cap_devices/netlist/sg13_hv_svaricap.cdl) / [GDS](./testcases/unit/cap_devices/layout/sg13_hv_svaricap.gds) |
+|  | `sg13_hv_svaricap` | `C1 G1 W G2 SUB sg13_hv_svaricap l=0.3u w=3.74u Nx=1` | `w`, `l`, `Nx`, `m` | [`C2`](#note-c2), [`P1`](#note-p1) | [CDL](./testcases/unit/cap_devices/netlist/sg13_hv_svaricap.cdl) / [GDS](./testcases/unit/cap_devices/layout/sg13_hv_svaricap.gds) |
 |  | `cap_cmomi` | `C1 PLUS MINUS cap_cmomi w=7u l=7u`<br>`or`<br>`C1 PLUS MINUS 48.8f cap_cmomi w=7u l=7u` | topological (`w`, `l` non-primary) | [`C4`](#note-c4) | [CDL](./testcases/unit/cap_devices/netlist/cap_cmomi.cdl) / [GDS](./testcases/unit/cap_devices/layout/cap_cmomi.gds) |
 |  | `cap_cmomf` | `C1 PLUS MINUS cap_cmomf w=5u l=5u` | topological (`w`, `l` non-primary) | [`C5`](#note-c5) | [CDL](./testcases/unit/cap_devices/netlist/cap_cmomf.cdl) / [GDS](./testcases/unit/cap_devices/layout/cap_cmomf.gds) |
-|  | `sg13_moscap_n` | `C1 G SUB sg13_moscap_n w=1u l=1u` | `w`, `l` | - | [CDL](./testcases/unit/cap_devices/netlist/sg13_moscap_n.cdl) / [GDS](./testcases/unit/cap_devices/layout/sg13_moscap_n.gds) |
-|  | `sg13_moscap_p` | `C1 G NW sg13_moscap_p w=1u l=1u` | `w`, `l` | - | [CDL](./testcases/unit/cap_devices/netlist/sg13_moscap_p.cdl) / [GDS](./testcases/unit/cap_devices/layout/sg13_moscap_p.gds) |
+|  | `sg13_moscap_n` | `C1 G SUB sg13_moscap_n w=1u l=1u` | `w`, `l`, `m` | [`P1`](#note-p1) | [CDL](./testcases/unit/cap_devices/netlist/sg13_moscap_n.cdl) / [GDS](./testcases/unit/cap_devices/layout/sg13_moscap_n.gds) |
+|  | `sg13_moscap_p` | `C1 G NW sg13_moscap_p w=1u l=1u` | `w`, `l`, `m` | [`P1`](#note-p1) | [CDL](./testcases/unit/cap_devices/netlist/sg13_moscap_p.cdl) / [GDS](./testcases/unit/cap_devices/layout/sg13_moscap_p.gds) |
 | **ESD** | `diodevdd_2kv` | `D1 N1 N2 SUB diodevdd_2kv m=1` | `m` | [`FD1`](#note-fd1) | [CDL](./testcases/unit/esd_devices/netlist/diodevdd_2kv.cdl) / [GDS](./testcases/unit/esd_devices/layout/diodevdd_2kv.gds) |
 |  | `diodevdd_4kv` | `D1 N1 N2 SUB diodevdd_4kv m=1` | `m` | [`FD1`](#note-fd1) | [CDL](./testcases/unit/esd_devices/netlist/diodevdd_4kv.cdl) / [GDS](./testcases/unit/esd_devices/layout/diodevdd_4kv.gds) |
 |  | `diodevss_2kv` | `D1 N1 N2 SUB diodevss_2kv m=1` | `m` | [`FD1`](#note-fd1) | [CDL](./testcases/unit/esd_devices/netlist/diodevss_2kv.cdl) / [GDS](./testcases/unit/esd_devices/layout/diodevss_2kv.gds) |
@@ -76,8 +76,8 @@ This table summarizes the supported schematic-side device syntax used by the LVS
 |  | `idiodevss_4kv` | `D1 N1 N2 SUB idiodevss_4kv m=1` | `m` | [`FD1`](#note-fd1) | [CDL](./testcases/unit/esd_devices/netlist/idiodevss_4kv.cdl) / [GDS](./testcases/unit/esd_devices/layout/idiodevss_4kv.gds) |
 |  | `nmoscl_2` | `D1 N1 N2 nmoscl_2 m=1` | `m` | [`FD1`](#note-fd1) | [CDL](./testcases/unit/esd_devices/netlist/nmoscl_2.cdl) / [GDS](./testcases/unit/esd_devices/layout/nmoscl_2.gds) |
 |  | `nmoscl_4` | `D1 N1 N2 nmoscl_4 m=1` | `m` | [`FD1`](#note-fd1) | [CDL](./testcases/unit/esd_devices/netlist/nmoscl_4.cdl) / [GDS](./testcases/unit/esd_devices/layout/nmoscl_4.gds) |
-| **Inductor** | `inductor` | `L1 N1 N2 SUB inductor w=2u s=2.1u d=25.35u nr_r=1` | `w`, `s`, `d`, `nr_r` | - | [CDL](./testcases/unit/ind_devices/netlist/inductor.cdl) / [GDS](./testcases/unit/ind_devices/layout/inductor.gds) |
-|  | `inductor3` | `L1 N1 N2 N3 SUB inductor3 w=2u s=2.1u d=25.35u nr_r=2` | `w`, `s`, `d`, `nr_r` | - | [CDL](./testcases/unit/ind_devices/netlist/inductor3.cdl) / [GDS](./testcases/unit/ind_devices/layout/inductor3.gds) |
+| **Inductor** | `inductor` | `L1 N1 N2 SUB inductor w=2u s=2.1u d=25.35u nr_r=1` | `w`, `s`, `d`, `nr_r`, `m` | [`P1`](#note-p1) | [CDL](./testcases/unit/ind_devices/netlist/inductor.cdl) / [GDS](./testcases/unit/ind_devices/layout/inductor.gds) |
+|  | `inductor3` | `L1 N1 N2 N3 SUB inductor3 w=2u s=2.1u d=25.35u nr_r=2` | `w`, `s`, `d`, `nr_r`, `m` | [`P1`](#note-p1) | [CDL](./testcases/unit/ind_devices/netlist/inductor3.cdl) / [GDS](./testcases/unit/ind_devices/layout/inductor3.gds) |
 | **Tap** | `ntap1` | `R1 TIE WELL ntap1 A=608.4f Perim=3.12u` | `A`, `P` | [`T1`](#note-t1) | [CDL](./testcases/unit/tap_devices/netlist/ntap1.cdl) / [GDS](./testcases/unit/tap_devices/layout/ntap1.gds) |
 |  | `ptap1` | `R1 TIE WELL ptap1 A=608.4f P=3.12u` | `A`, `P` | [`T1`](#note-t1) | [CDL](./testcases/unit/tap_devices/netlist/ptap1.cdl) / [GDS](./testcases/unit/tap_devices/layout/ptap1.gds) |
 
@@ -92,7 +92,9 @@ This table summarizes the supported schematic-side device syntax used by the LVS
 - <a id="note-r1"></a>`R1`: Poly resistors are 3-terminal devices (`N1 N2 SUB`).
 - <a id="note-r2"></a>`R2`: Poly-resistor netlists may also use `$SUB=<net>` and a bracketed model token such as `$[rhigh]`. The resistance value is not compared.
 - <a id="note-r3"></a>`R3`: Metal-resistor netlists accept either `w/l` or `width/length`. The mandatory `layer` parameter accepts `Metal1` through `Metal5`, `TopMetal1`, or `TopMetal2`. A bare `lvsres` is loaded as a deliberately unmatched device and produces a normal LVS violation. Within a layer `W` and `L` are compared, and the resistance value is not used for LVS matching. `l` (or `length`) is required: without it the length reads as 0 and the device mismatches its layout. Resistors of one layer merge in parallel into one with the sum of their `W`, and never in series, so each `lvsres` of the layout needs its own in the schematic. A series merge would either join two lengths that tell leads apart or, at equal length only, depend on the order of the netlist. In flat mode the extraction drops a resistor whose two ends a strap shorts, and the comparison then reports the missing resistor. `make test-LVS-lvsres-checks` holds these cases. Legacy `res_metal*` and `res_topmetal*` model names remain accepted on input, while extracted netlists always emit `lvsres layer=<metal>`.
+- <a id="note-p1"></a>`P1`: If `m` is omitted, it defaults to `1`. A device with `m=2` is read as two devices, so it matches two devices in parallel in the layout, and not one. `m` must be a positive whole number and `Ny` of the varactor must be 1, otherwise LVS stops with an error. This includes an `m` that is a parameter or an expression.
 - <a id="note-c1"></a>`C1`: `cap_cmim` compares `w/l`, `A/P`, and `m`. If `A/P` are missing they are derived from `W/L`.
+- <a id="note-c2"></a>`C2`: The two gates of `sg13_hv_svaricap` are interchangeable, so a netlist with `G1` and `G2` exchanged matches.
 - <a id="note-c3"></a>`C3`: `rfcmim` compares `w/l`, `A/P`, `m`, and `wfeed`. If `A/P` are missing they are derived from `W/L`.
 - <a id="note-c4"></a>`C4`: `cap_cmomi` (interdigitated metal-oxide-metal, Metal1..Metal5) is matched topologically: `w`/`l` are non-primary (not compared, as for `cap_cmim`) and no `A`/`P` are set, so any 2-terminal `cap_cmomi` with the correct connectivity matches. Feed style `same` keeps the two stacked plates on distinct nets via per-metal pin connects. The capacitance value comes from the ngspice/Verilog-A model, not extraction.
 
@@ -144,6 +146,16 @@ Another approach for testing SG13G2 devices, you could make a full test for SG13
   make test-LVS-main
 ```
 
+### Multiplier checks
+
+Netlists with a right and a wrong `m` for a MOS cap, the varactor, an inductor
+and the `isolbox`. 4 cases must match, 5 must fail and 3 must stop with an error
+(`m=0`, a negative `m`, and `Ny` other than 1):
+
+```bash
+  make test-LVS-multiplier-checks
+```
+
 ### cap_cmomi checks
 
 The unit regression can only hold cases that pass, so the cases that have to
@@ -153,10 +165,10 @@ fail, and the cases that record a limitation, live in a separate suite:
   make test-LVS-cmomi-checks
 ```
 
-Each of its 11 cases declares the verdict it expects (2 FAIL, 2 ERROR and 7
+Each of its 13 cases declares the verdict it expects (2 FAIL, 3 ERROR and 8
 PASS), and the suite fails if any case stops behaving the way it is recorded to
 behave. ERROR means the extractor rejected the layout and the run aborted before
-any comparison. The seven passing cases are as load bearing as the rest: they
+any comparison. The eight passing cases are as load bearing as the rest: they
 record what `cap_cmomi` matching does *not* check, which would otherwise only be
 visible by reading the rule decks. See note [`C4`](#note-c4).
 
@@ -168,12 +180,13 @@ The same idea for the fringe capacitor:
   make test-LVS-cmomf-checks
 ```
 
-13 cases (2 FAIL, 2 ERROR and 9 PASS). Most of them mirror the cmomi suite,
+15 cases (3 FAIL, 3 ERROR and 9 PASS). Most of them mirror the cmomi suite,
 because both devices go through the same extractor and the same device class.
 Four have no counterpart there: a mirrored placement, which is what the terminal
 equivalence exists for; one cap of each kind side by side, holding the marker
 split; a shorted device, which reports as a missing one; and a deep-mode
-hierarchy that passes having compared nothing. See note [`C5`](#note-c5).
+hierarchy, once with a missing device and once wired to the top. See note
+[`C5`](#note-c5).
 
 The layouts for both suites, and the `cap_devices/` testcases they came with,
 are generated from the SG13_dev PCells rather than drawn by hand. The one

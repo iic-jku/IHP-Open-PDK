@@ -49,6 +49,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - SRAM: add timescale in `64x16` ([#1104](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1104))
 
 #### Tools / Infrastructure
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: ngspice: new corners `mos_tt_stat_mismatch`, `moscap_tt_stat_mismatch`, `hbt_typ_stat_mismatch` (`ihp-sg13g2` only) and `cap_typ_stat_mismatch` vary process and mismatch in one Monte Carlo run, as `res_stat_mismatch` does for the poly resistors. In `ihp-sg13cmos5l`, `cap_typ_stat_mismatch` is nominal like the other capacitor sections
 - Regression test for `sprintf` utility function ([#1120](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1120))
 - gnucap: statistics reporting ([#998](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/998))
 - Bug report issue template ([#1019](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1019))
@@ -76,6 +77,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `sprintf` utility function simplified and crash fixed ([#1120](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1120))
 - `svaricap`: `nwell-psub` diode `vj` parameter adjusted for 125 °C transient simulation ([#1102](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1102))
 - Poly resistor `rhigh`: aligned corner and global statistical parameter to process specification ([#1081](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1081))
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: ngspice: in the mismatch corners of the LV and HV MOS and the MOS capacitors the spread of `w` and `l` now falls with `sqrt(m)`, as the spread of `delvto` and `factuo` already did.
 - pmos/pmosHV: removed `Substrate.drw` 40/0 layer ([#942](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/942))
 - KLayout layer property file: reverted `Text.drw` layer to white
 - `rsil`: removed unsupported `b` (bends) parameter ([#944](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/944))
@@ -139,18 +141,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: RF MOS PCells now create exactly one rectangle per S, D, G and optional TIE pin, removing their remaining overlapping pin copies.
 
 #### LVS / DRC
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: a netlist with `.GLOBAL sub!`, as the xschem symbol `sub.sym` writes it, no longer fails the strict top-level port check, if the layout has one substrate net and no label `sub!` on another net ([#667](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/667))
 - The `ihp-sg13cmos5l` KLayout main DRC deck now honors rule overrides supplied with `--drc_json` ([#1162](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1162)).
 - KLayout LVS: `ihp-sg13g2`: `schottky_nbl1` inside a closed p-tap ring around more devices, such as a sealring or a block guard ring, no longer shorts the nets inside, also where p-tap joins its own ring to that ring or to another diode ring. Its substrate region was the extent of that ring, and every contact inside joined the substrate net, on a chip with a sealring into a single net
 - Netgen LVS: the setup file ignores `mm_ok`. The Xschem SPICE netlist writes this Monte Carlo switch, the layout cannot have it, so Netgen reported property errors for every correct layout (sg13g2)
 - Netgen LVS: ignore `wfeed` on `cap_rfcmim` and match HBT device names case-insensitively (`npn13G2`, `npn13G2l`, `npn13G2v`) in `ihp-sg13g2_setup.tcl` ([#1326](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1326)) (`ihp-sg13g2`)
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout DRC: a parallel run now fails when the worker of a rule table fails, instead of judging the reports that remain ([#1056](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1056)).
+- `ihp-sg13g2`: KLayout LVS: `rsil`, `rppd` and `rhigh` in an isolated p-well (`isolbox`) are now extracted. Before, they were dropped without a message, and a schematic without the resistor matched
 - KLayout DRC: `ihp-sg13cmos5l`: the antenna rules look for the protection diode per layer, so a diode reached only through a higher metal no longer hides a violation on a lower one
 - KLayout DRC: `ihp-sg13cmos5l`: `AFil.c1`, `GFil.d` and `MFil.c` also flag filler that overlaps drawn shapes
+- `ihp-sg13g2`: KLayout LVS: the two gates of `sg13_hv_svaricap` are now interchangeable, as in Netgen. Before, four of the eight orientations failed in flat mode. Xschem: the pins `G1` and `G2` of `sg13_svaricap.sym` now have the names drawn next to them
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout DRC: `M1.e`, `M1.f`, `Mn.e`, `Mn.f` and `TM2.bR` (`ihp-sg13g2` only) now also check the space between two wide lines, so some layouts may get new errors. They no longer report notches inside one polygon or lines tilted by 1 degree or more against each other. A notch can still be reported if a line of another polygon enters it and that polygon has a notch or a close line of its own. The `Mn.e` and `Mn.f` messages of `ihp-sg13cmos5l` now give the full width limit instead of half of it ([#1222](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1222)).
+- `ihp-sg13g2`: KLayout LVS: `cap_cmomi` and `cap_cmomf` are now extracted in deep mode if the parent cell draws its own pins on the ports of the capacitor. Before, each of these pins was counted as one more port and LVS stopped with an error
 - KLayout LVS: RF MOS devices keep their layout geometry. They are now compared as the extracted `rf*` device classes, the netlist reader maps base models with `rfmode=1` to them. `rfmos_model_mapping.lvs`, which replaced them by new devices without device abstract, is removed ([#1246](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1246))
 - KLayout LVS: `ihp-sg13g2`, `ihp-sg13cmos5l`: the bulk of `sg13_moscap_n` and `sg13_moscap_p` connects to Metal1 routing. Guard rings joined above Metal1 were separate nets, so some layouts may now fail LVS, as their schematics had them apart ([#1332](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1332))
 - KLayout LVS: parallel RF + plain fingers no longer merge under simplify. Previously this gave a false match, so some layouts may now fail LVS ([#1246](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1246))
 - KLayout LVS: `ihp-sg13g2`, `ihp-sg13cmos5l`: `sg13_moscap_n` and `sg13_moscap_p` closer than 3 µm, core to core, or with a GatPoly wire near their core, are extracted ([#1333](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1333))
+- `ihp-sg13g2`: KLayout LVS: `make test-LVS-switch` now matches in deep and flat mode, and it fails when the netlists do not match. Before, it reported success after a mismatch
 - KLayout LVS: fixed LVS testing regression (#1126)
 - Netgen LVS: the setup file ignores `mm_ok` on poly resistors and MOS devices. The Xschem SPICE netlist writes this Monte Carlo switch, the layout cannot have it, so Netgen reported property errors for every correct layout (sg13cmos5l)
 - LVS: fixed SBD under CMIM issue; added testcase ([#1030](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1030))
@@ -160,6 +167,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout DRC: fixed Metal density min/max values
 - Netgen LVS (SG13G2, SG13CMOS5L): parallel `sg13g2_antennanp` and `sg13cmos5l_antennanp` cells are merged as intended. The setups named them `*_antennap` and read an undefined `$cell`
 - KLayout LVS: `isolbox` diode is no longer promoted out of its subckt in deep mode ([#1420](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1420))
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: `m` of `sg13_moscap_n`, `sg13_moscap_p`, `sg13_hv_svaricap`, `inductor`, `inductor3` and `isolbox` (`ihp-sg13g2` only) is now compared. A device with `m=4` matches four parallel devices in the layout. Before, it matched one device. An `m` that is not a positive whole number stops LVS with an error. The Xschem symbols of the MOS caps now write `m` for LVS.
 - KLayout LVS: fixed swapped `we`/`le` parameters on rotated `npn13G2`, `npn13G2l` and `npn13G2v` (HBT) devices ([#1427](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1427))
 
 #### IO cells
@@ -173,11 +181,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 #### Extraction / Magic
 - `ihp-sg13g2`: Magic DRC no longer checks `MIM.i`, which the layout rules removed in Rev. 0.2 ([#376](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/376), [#1342](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1342))
 - `ihp-sg13g2`: Magic DRC: fixed false-positive `illegal_type_in_npn` violation on `npn13G2L` and `npn13G2V` right collector fingers
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: Magic: `dantenna` and `dpantenna` under `ThickGateOx` are now read from GDS. Before, their diffusion was dropped, so the devices were missing in the extracted netlist
 - Magic: fixed `cap_rfcmim` missing substrate terminal extraction ([#1111](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1111))
 - Magic: corrected metal surround around `contbar` contacts in resistors; simplified `Cntb` DRC checks ([#973](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/973))
+- `ihp-sg13g2`: Magic: the emitter of `npn13G2` is now connected to the Metal1 above it instead of ending in a floating net ([#994](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/994))
 - Magic: fixed incorrect GDS read-in of devices marked by text tags ([#970](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/970))
 - Magic: fixed SPICE import for subcell references ([#889](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/889))
 - Magic: fixed SCR1 DRC errors ([#867](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/867))
+- `ihp-sg13g2`: Magic: the capacitance of the body of `rsil`, `rppd` and `rhigh` to the substrate is no longer extracted, because the models already contain it. Before, `rsil` with 1 um x 5 um had 2.1 fF after extraction instead of 0.9 fF in the schematic, now it has 1.2 fF.
 - Magic: fixed BJT extraction issues ([#863](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/863))
 - Magic: fixed mimcap extraction ([#851](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/851), [#853](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/853))
 - Magic: fixed metal fill generation ([#881](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/881), [#908](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/908))
@@ -197,12 +208,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Primitive GDS: rolled back incorrect `idiode*` removal
 
 #### Simulation / Tests
+- `ihp-sg13g2`: ngspice: `m` of the `npn13G2`, `npn13G2l` and `npn13G2v` subcircuits (also `_5t`) now reaches the VBIC transistor and the substrate network. Before, it only reduced the mismatch and the device current stayed that of one transistor ([#1454](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1454))
 - SG13G2 and SG13CMOS5L: repaired Xschem license headers in shared standard-cell schematics.
 - SG13G2: fixed Xschem control block syntax in the varicap testbench.
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: Xyce: the process sections of the LV and HV MOS load again, the LV PMOS has its own values there ([#248](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/248)). In the process sections of the MOS, the MOS capacitors, the HBT, the `pnpMPA` of `ihp-sg13g2` and `cparasitic` every device of a type now gets the same process values in a run. `mc_ok` no longer changes the spread there.
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: Xyce: `rsil`, `rhigh` and `rppd` no longer contain a mismatch offset in the typical section. The current at the tested sizes changes by up to 2.5 %. Their process spread in `res_typ_stat` now uses the sigmas of ngspice, it was nearly zero.
 - Xschem: `ihp-sg13cmos5l`: `xschemrc` is now the one of `ihp-sg13g2` with the PDK name changed: it lists `libs.tech/xschem` once, takes the PDK symbols from `${PDK_ROOT}/${PDK}` only, starts when `PDK_ROOT` is found by the open_pdks search, and adds the Xschem libraries of the PDK modules and, once they exist, the I/O cell views
 - Ngspice Monte Carlo tests fix ([#1061](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1061))
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: ngspice: `m` of the `sg13_hv_svaricap` and `isolbox` (`ihp-sg13g2` only) subcircuits now reaches the devices inside. An instance with `m=4` had the capacitance of about one device instead of four. In the mismatch corners the spread of the varactor now falls with `sqrt(m)`.
 - Fixed tkinter requirements ([#1015](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1015))
 - npn13G2 annotation fix ([#621](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/621))
+- `ihp-sg13g2`: ngspice: `isolbox`: fixed wrong operating points when the isolated p-well is connected through a tap or another resistor (ngspice reported a well voltage of some volts below ground without a warning), and transient runs that stop with `timestep too small` when the p-well is forward biased.
 - rhigh: fix poly resistor model ([#742](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/742))
 
 ---

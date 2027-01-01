@@ -57,6 +57,16 @@ test-LVS-SVS:
 	@bash testcases/manual_tests/svs_testss/run_lvs.sh
 
 #=================================
+# -- test-LVS-multiplier-checks --
+#=================================
+
+# Explicit target, for the same reason as the cmomi target below.
+.ONESHELL:
+test-LVS-multiplier-checks:
+	@echo "========== SG13G2 Multiplier LVS Checks =========="
+	@bash testcases/manual_tests/multiplier_checks/run_lvs.sh
+
+#=================================
 # ----- test-LVS-cmomi-checks ----
 #=================================
 
@@ -93,11 +103,26 @@ test-LVS-lvsres-checks:
 # -------- test-LVS-switch -------
 #=================================
 
+# run_lvs.py also exits with 0 when the netlists do not match, and it appends to
+# the log of an earlier run in the same --run_dir. So the output of this run is
+# written to a new file, and the result is read from there.
+.PHONY: test-LVS-switch
 .ONESHELL:
 test-LVS-switch:
 	@echo "========== LVS-Switch Testing =========="
-	@python3 ../run_lvs.py --layout=testcases/extraction_checking/sg13_lv_nmos.gds --netlist=testcases/extraction_checking/sg13_lv_nmos.cdl --run_mode=deep --run_dir=test_nmos_deep
-	@python3 ../run_lvs.py --layout=testcases/extraction_checking/sg13_lv_nmos.gds --netlist=testcases/extraction_checking/sg13_lv_nmos.cdl --run_mode=flat --run_dir=test_nmos_flat
+	@set -o pipefail
+	@rc=0
+	@for mode in deep flat; do
+		mkdir -p test_nmos_$$mode
+		if python3 ../run_lvs.py --layout=testcases/extraction_checking/sg13_lv_nmos.gds --netlist=testcases/extraction_checking/sg13_lv_nmos.cdl --run_mode=$$mode --run_dir=test_nmos_$$mode --ignore_top_ports_mismatch 2>&1 | tee test_nmos_$$mode/switch_test.txt \
+			&& grep -q "Congratulations! Netlists match." test_nmos_$$mode/switch_test.txt; then
+			echo "  -> $$mode: PASSED"
+		else
+			echo "  -> $$mode: FAILED"
+			rc=1
+		fi
+	done
+	@exit $$rc
 
 #==============================
 # -------- LIST DEVICES -------
@@ -127,6 +152,7 @@ help:
 	@echo "... test-LVS-main              (To run LVS for all devices                       )"
 	@echo "... test-LVS-stdcells          (To run LVS for all standard cells                )"
 	@echo "... test-LVS-SVS               (To run manual SVS regression: 1 PASS + 2 FAIL     )"
+	@echo "... test-LVS-multiplier-checks (To run the checks of the multiplier m          )"
 	@echo "... test-LVS-cmomi-checks      (To run the cap_cmomi detection-limit checks      )"
 	@echo "... test-LVS-cmomf-checks      (To run the cap_cmomf detection-limit checks      )"
 	@echo "... test-LVS-lvsres-checks     (To run the lvsres series/parallel merge checks   )"
