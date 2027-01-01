@@ -138,6 +138,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Magic: fixed BJT extraction issues ([#863](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/863))
 - Magic: fixed mimcap extraction ([#851](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/851), [#853](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/853))
 - `ihp-sg13g2`: Magic: a pin on TopMetal1 or TopMetal2 of a LEF cell replaces the obstruction below it, so LVS of a chip finds the connection to its bond pads
+- `ihp-sg13cmos5l`: Magic DRC: `Slt.c` on TopMetal1 no longer flags bond pads, as `Slt.e` allows
 - Magic: fixed metal fill generation ([#881](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/881), [#908](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/908))
 - Magic: fixed LibreLane startup script incompatibility
 
