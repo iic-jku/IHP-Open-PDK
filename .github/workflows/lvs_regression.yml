@@ -67,6 +67,9 @@ jobs:
         if: matrix.pdk == 'ihp-sg13g2'
         run: make test-LVS-lvsres-checks PDK=${{ matrix.pdk }}
 
+      - name: 🧪 Run Global Substrate Net LVS Checks
+        run: make test-LVS-global-substrate PDK=${{ matrix.pdk }}
+
   lvs_regression_cells:
     runs-on: ubuntu-24.04
 
