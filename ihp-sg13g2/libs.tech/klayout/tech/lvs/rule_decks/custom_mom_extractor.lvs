@@ -78,31 +78,37 @@ class CapMomExtractor < RBA::GenericDeviceExtractor
   end
 
   def extract_devices(layer_geometry)
-    core = layer_geometry[0]
     # layer_geometry index == define_layer order: m1p=1 .. m5p=5.
     metal_ports = { 1 => layer_geometry[1], 2 => layer_geometry[2],
                     3 => layer_geometry[3], 4 => layer_geometry[4],
                     5 => layer_geometry[5] }
     dev_mk = layer_geometry[6]
 
-    dev_mk.merged.each do |region|
+    # Devices placed next to each other touch with their markers and come as one
+    # cluster, so take the marker shapes as drawn and not merged: each of them is
+    # one device. They may share an edge. Once they overlap, a port below the
+    # overlap would count for both, and the devices are not the ones of the
+    # schematic any more, so nothing is extracted. A marker that is drawn twice
+    # at the same place still is one device.
+    markers = dev_mk.each.to_a.uniq
+    overlap = RBA::Region.new(markers).merged(false, 2)
+    unless overlap.is_empty?
+      msg = "#{@name}: recognition markers overlap. Every marker must be one device, " \
+            "touching edges are allowed. The devices are not extracted."
+      $logger.error(msg)
+      overlap.each { |polygon| error(msg, polygon) }
+      return
+    end
+
+    markers.each do |marker|
       # Collect each port polygon together with the layer index that carries its
       # metal connectivity. 'double'/'none' put both pins on the top metal (same
-      # index); 'same' stacks them on adjacent metals (two indices).
+      # index); 'same' stacks them on adjacent metals (two indices). A pin that
+      # the parent cell draws on a port belongs to that port, and a pin strap
+      # across several devices is one port of each of them.
       ports = []
       metal_ports.each do |lidx, reg|
-        reg.each { |p| ports << [p, lidx] }
-      end
-
-      # In deep mode a pin that the parent cell draws on a port is a shape of its
-      # own, so merge the shapes before counting them again. Only under a single
-      # marker: a pin strap across two devices with touching markers would
-      # otherwise turn their four ports into two, and one device would be lost.
-      if ports.size != 2 && dev_mk.count == 1
-        ports = []
-        metal_ports.each do |lidx, reg|
-          reg.merged.each { |p| ports << [p, lidx] }
-        end
+        (reg & RBA::Region.new(marker)).merged.each { |p| ports << [p, lidx] }
       end
 
       # A well-formed device places exactly two MkPins under the marker.
@@ -112,9 +118,8 @@ class CapMomExtractor < RBA::GenericDeviceExtractor
       # here, and if the cell holds nothing else the circuit is then left empty
       # and drops out of the layout netlist altogether, at which point the
       # comparison matches any schematic at all. An info line is not enough to
-      # notice that. The usual cause is two devices placed close enough for
-      # their markers to touch, which merges them into one cluster carrying four
-      # ports and takes out BOTH.
+      # notice that. The usual causes are overlapping devices and a marker that
+      # is drawn by hand across several of them.
       #
       # The message names the device it is extracting rather than a fixed
       # cap_cmomi, because two devices now share this extractor and a fixed name
@@ -122,9 +127,9 @@ class CapMomExtractor < RBA::GenericDeviceExtractor
       if ports.size != 2
         msg = "#{@name}: expected exactly 2 port regions under its recognition " \
               "marker, found #{ports.size}. The device is not extracted. Check " \
-              "for markers of adjacent devices touching or overlapping."
+              "for a marker that is not the one of a PCell."
         $logger.error(msg)
-        error(msg, region)
+        error(msg, marker)
         next
       end
 
@@ -132,7 +137,7 @@ class CapMomExtractor < RBA::GenericDeviceExtractor
 
       # Measure L and W from the marker bounding box:
       #   l -> X extent (finger length), w -> Y extent (row stacking).
-      bbox = core.merged.bbox
+      bbox = marker.bbox
       device.set_parameter('l', bbox.width * $unit)
       device.set_parameter('w', bbox.height * $unit)
 

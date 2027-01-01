@@ -972,7 +972,8 @@ count = recog_pdiode.count()
 logger.info("recog_pdiode has #{count} polygons")
 polygons_count += count
 
-recog_mom = get_polygons(99, 39)
+# Not merged in flat mode either: every marker shape is one MoM capacitor.
+recog_mom = polygons(99, 39)
 count = recog_mom.count()
 logger.info("recog_mom has #{count} polygons")
 polygons_count += count
@@ -981,7 +982,7 @@ polygons_count += count
 # It cannot share Recog.mom with cap_cmomi: cap_cmomi_derivations.lvs claims
 # 99/39 unconditionally, so one geometry would be recognised by both extractors
 # and LVS would fail on a device count mismatch.
-recog_momf = get_polygons(99, 40)
+recog_momf = polygons(99, 40)
 count = recog_momf.count()
 logger.info("recog_momf has #{count} polygons")
 polygons_count += count
