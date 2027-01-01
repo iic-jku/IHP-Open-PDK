@@ -43,6 +43,8 @@
 #       cmomi_merged.gds       two caps under one merged Recog.mom marker
 #       cmomi_all_dropped.gds  a cell whose every device is dropped
 #       cmomi_feed_none.gds    'none' feed, an array with no feed structure
+#       cmomi_parent_pins.gds  a cap with pins of the parent cell on its ports
+#       cmomi_parent_strap.gds two touching caps, strapped by pins of the parent cell
 #
 # The malformed layouts carry a well formed cap alongside the broken one, so that
 # each one exercises a comparison rather than an empty cell. cmomi_all_dropped.gds
@@ -359,6 +361,49 @@ def build_feed_none():
     _write(layout, os.path.join(CHECKS_DIR, "cmomi_feed_none.gds"))
 
 
+def build_parent_pins():
+    """A cap whose two ports are also pins of the parent cell.
+
+    A cell whose ports are the terminals of the cap draws its own pin shapes on
+    top of the ones of the PCell. One of them has the same size, the other one
+    is smaller. Both must be seen as the port they lie on and not as extra ones.
+    """
+    layout = _new_layout()
+    top = layout.create_cell("cmomi_parent_pins")
+    cell = _pcell(layout, w=5e-6, l=5e-6, mmin=1, mmax=5, feed="double")
+    top.insert(pya.DCellInstArray(cell, pya.DTrans()))
+
+    pins = top.shapes(layout.layer(METAL_LAYER[TOP_METAL], 2))
+    first, second = _pin_boxes(layout, cell, TOP_METAL)
+    pins.insert(first)
+    pins.insert(second.enlarged(-0.05, -0.05))
+
+    _write(layout, os.path.join(CHECKS_DIR, "cmomi_parent_pins.gds"))
+
+
+def build_parent_strap():
+    """Two caps with touching markers and their ports strapped in parallel.
+
+    The second cap is mirrored at the top edge of the first one. Each strap of
+    the parent cell is also drawn as a pin, so it covers one port of both caps.
+    Merging the pins would leave two ports and one device, so this layout must
+    end in the port count error and not in a match with a single cap.
+    """
+    layout = _new_layout()
+    top = layout.create_cell("cmomi_parent_strap")
+    cell = _pcell(layout, w=5e-6, l=5e-6, mmin=1, mmax=5, feed="double")
+    marker = cell.dbbox(layout.layer(*RECOG_MOM))
+    top.insert(pya.DCellInstArray(cell, pya.DTrans()))
+    top.insert(pya.DCellInstArray(cell, pya.DTrans(0, True, 0, 2 * marker.top)))
+
+    for box in _pin_boxes(layout, cell, TOP_METAL):
+        strap = pya.DBox(box.left, box.bottom, box.right, 2 * marker.top - box.bottom)
+        for purpose in (0, 2):
+            top.shapes(layout.layer(METAL_LAYER[TOP_METAL], purpose)).insert(strap)
+
+    _write(layout, os.path.join(CHECKS_DIR, "cmomi_parent_strap.gds"))
+
+
 def main():
     print("Generating cap_cmomi LVS testcase layouts")
     build_original()
@@ -369,6 +414,8 @@ def main():
     build_merged()
     build_all_dropped()
     build_feed_none()
+    build_parent_pins()
+    build_parent_strap()
     print("Done.")
 
 

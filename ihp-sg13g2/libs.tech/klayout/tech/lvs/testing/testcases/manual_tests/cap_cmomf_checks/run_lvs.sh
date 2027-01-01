@@ -185,11 +185,21 @@ run_case "12_deep_missing_device_reported" \
 run_case "13_deep_wired_hierarchy" \
   "cmomf_hier_wired.gds" "cmomf_hier_wired" "hier_wired.cdl" "PASS" "deep"
 
+# Pins of the parent cell on top of both ports. In deep mode they used to be counted
+# as two more ports, and the run stopped with the error of case 4.
+run_case "14_parent_pins" \
+  "cmomf_parent_pins.gds" "cmomf_parent_pins" "parent_pins.cdl" "PASS" "deep"
+
+# Two caps with touching markers and strapped ports, and one of them in the netlist.
+# The pins must not be merged here, otherwise both caps are extracted as one.
+run_case "15_parent_strap" \
+  "cmomf_parent_strap.gds" "cmomf_parent_strap" "parent_strap.cdl" "ERROR" "deep"
+
 if [[ "${FAILED}" -ne 0 ]]; then
   echo "cap_cmomf checks FAILED (${FAILED} case(s) did not behave as recorded)."
   echo "Logs: ${RUN_ROOT}"
   exit 1
 fi
 
-echo "cap_cmomf checks PASSED (13 cases behaved as recorded)."
+echo "cap_cmomf checks PASSED (15 cases behaved as recorded)."
 echo "Logs: ${RUN_ROOT}"
