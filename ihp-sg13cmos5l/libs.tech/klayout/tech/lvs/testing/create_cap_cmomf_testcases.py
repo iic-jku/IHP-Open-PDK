@@ -499,6 +499,37 @@ def build_coexist():
     _write(layout, os.path.join(CHECKS_DIR, "cmomf_coexist.gds"))
 
 
+def build_parent_strap(overlap=0.0, file_name="cmomf_parent_strap.gds"):
+    """Two caps with touching markers and their ports strapped in parallel.
+
+    The second cap is mirrored at the top edge of the first one. The Metal4
+    fingers run to the edge here, so the strap of the side pins goes around them.
+    The straps are also pins of the parent cell. Every marker is a device of its
+    own, so this layout holds two caps and must not match a netlist with a single
+    one.
+
+    With an overlap the markers share an area, so they are not one device each and
+    the extractor has to report an error.
+    """
+    layout = _new_layout()
+    top = layout.create_cell("cmomf_parent_strap")
+    cell = _pcell(layout, w=5e-6, l=5e-6, mmin=1, mmax=4)
+    axis = 2 * cell.dbbox(layout.layer(*RECOG_MOMF)).top - overlap
+    top.insert(pya.DCellInstArray(cell, pya.DTrans()))
+    top.insert(pya.DCellInstArray(cell, pya.DTrans(0, True, 0, axis)))
+
+    side, edge = _pin_boxes(layout, cell, TOP_METAL)
+    left = -0.7
+    for purpose in (0, 2):
+        shapes = top.shapes(layout.layer(METAL_LAYER[TOP_METAL], purpose))
+        shapes.insert(pya.DBox(left, side.bottom, side.right, side.top))
+        shapes.insert(pya.DBox(left, axis - side.top, side.right, axis - side.bottom))
+        shapes.insert(pya.DBox(left, side.bottom, left + WIRE, axis - side.bottom))
+        shapes.insert(pya.DBox(edge.left, edge.bottom, edge.right, axis - edge.bottom))
+
+    _write(layout, os.path.join(CHECKS_DIR, file_name))
+
+
 def main():
     print("Generating cap_cmomf LVS testcase layouts")
     build_original()
@@ -511,6 +542,8 @@ def main():
     build_merged()
     build_all_dropped()
     build_coexist()
+    build_parent_strap()
+    build_parent_strap(overlap=0.1, file_name="cmomf_marker_overlap.gds")
     print("Done.")
 
 

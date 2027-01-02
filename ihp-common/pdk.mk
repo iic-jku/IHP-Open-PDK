@@ -93,6 +93,15 @@ test-DRC-main: env
 	  python3 $(DRC_TESTS)/run_regression.py)
 
 #=================================
+# ------ test-DRC-maximal --------
+#=================================
+
+# run_regression.py leaves the maximal deck out.
+.PHONY: test-DRC-maximal
+test-DRC-maximal: env
+	@. $(VENV); python3 "$(TOP_DIR)/ihp-common/tests/klayout_drc_maximal_test.py" "$(PDK_DIR)"
+
+#=================================
 # -------- test-DRC-cells --------
 #=================================
 
@@ -190,6 +199,15 @@ test-SRAM: env
 	  echo "Validating $(PDK_NAME) SRAM views and Verilog models"; \
 	  python3 $(SRAM_TESTS)/validate_sram.py)
 
+#=================================
+# ------ test-bondpad-LEF --------
+#=================================
+
+.PHONY: test-bondpad-LEF
+test-bondpad-LEF:
+	@KLAYOUT_HOME="$$(mktemp -d)" KLAYOUT_PATH="$(PDK_DIR)/libs.tech/klayout" \
+	  klayout -zz -r "$(TOP_DIR)/ihp-common/tests/bondpad_lef.py" -rd pdk_dir="$(PDK_DIR)"
+
 #==========================
 # --------- HELP ----------
 #==========================
@@ -204,6 +222,7 @@ help::
 	@echo ""
 	@echo "... lint                       (Run python linting for DRC/LVS scripts        )"
 	@echo "... test-DRC-main              (Run DRC regression for all unit tests         )"
+	@echo "... test-DRC-maximal           (Run tests for rules of the maximal DRC deck   )"
 	@echo "... test-DRC-cells             (Run DRC regression for all cells              )"
 	@echo "... test-LVS-main              (Run LVS for all devices                       )"
 	@echo "... test-LVS-<device>          (Run LVS for specific device group             )"
@@ -214,6 +233,7 @@ help::
 	@echo "... test-IO-views              (Check cells and pins across the IO views      )"
 	@echo "... test-IO-powercuts          (Check the IO power cuts against the fillers   )"
 	@echo "... test-SRAM                  (Validate SRAM views and Verilog models        )"
+	@echo "... test-bondpad-LEF           (Check the bondpad LEF against its GDS         )"
 
 .PHONY: lint lint_python test-DRC-main test-DRC-cells test-LVS-main \
         test-LVS-cells test-LVS-switch test-LVS-global-substrate \

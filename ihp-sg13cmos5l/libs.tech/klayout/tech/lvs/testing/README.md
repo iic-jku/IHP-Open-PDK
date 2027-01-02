@@ -79,9 +79,11 @@ What follows from that:
   notably for a mirrored placement.
 - The extractor requires exactly two pin ports under a marker and otherwise
   reports an **extraction error**, so the run aborts before the comparison and
-  produces no verdict (a partial extracted netlist is still written). Two
-  cap_cmomi whose `Recog.mom` markers touch form one cluster with four ports and
-  take out **both** devices. This used to be a `logger.info`, and if the cell
+  produces no verdict (a partial extracted netlist is still written). Every
+  `Recog.mom` shape is one device, as the PCell draws it. Two cap_cmomi may share
+  an edge, markers that overlap are the same error. Merge a marker that is in
+  pieces before the export, a piece with two ports counts as a device of its
+  own. The error used to be a `logger.info`, and if the cell
   held nothing else the emptied circuit dropped out of the layout netlist and
   the comparison then matched any schematic at all.
 - `feed='none'` still emits two pins, so an array with no feed structure, which
@@ -245,17 +247,16 @@ Manual tests validate advanced LVS features using CMOS-compatible testcases
 | implicit_connections | SP6TCClockGenerator with implicit vdd net | PASS |
 | sram_support | SP01 SRAM cell (deep mode, OAS format) | PASS |
 | cap_cmomi_checks | cap_cmomi detection limits, see above | 3 FAIL + 2 ERROR + 8 PASS |
-| cap_cmomf_checks | cap_cmomf detection limits, see above | 3 FAIL + 2 ERROR + 8 PASS |
+| cap_cmomf_checks | cap_cmomf detection limits, see above | 5 FAIL + 4 ERROR + 10 PASS |
 
-Every one of the 13 cases in each suite declares the verdict it expects, and the
+Every one of the cases in both suites declares the verdict it expects, and the
 suite fails if a case stops behaving the way it is recorded to behave. ERROR
 means the extractor rejected the layout and the run aborted before any
-comparison ran. The eight passing cases are as load bearing as the five
+comparison ran. The passing cases are as load bearing as the
 detections: they record what the matching does *not* check, which would
 otherwise only be visible by reading the rule decks.
 
-The two suites carry the same count by coincidence rather than by design. They
-overlap on what the shared extractor decides and diverge where the geometries
+The two suites overlap on what the shared extractor decides and diverge where the geometries
 do: cap_cmomi spends three cases on its `feed` variants, cap_cmomf spends them
 on a mirrored placement, its marker split against cap_cmomi, and a shorted
 device.
