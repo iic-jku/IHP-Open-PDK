@@ -191,6 +191,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: Magic: the capacitance of the body of `rsil`, `rppd` and `rhigh` to the substrate is no longer extracted, because the models already contain it. Before, `rsil` with 1 um x 5 um had 2.1 fF after extraction instead of 0.9 fF in the schematic, now it has 1.2 fF.
 - Magic: fixed BJT extraction issues ([#863](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/863))
 - Magic: fixed mimcap extraction ([#851](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/851), [#853](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/853))
+- `ihp-sg13g2`: Magic: a pin on TopMetal1 or TopMetal2 of a LEF cell replaces the obstruction below it, so LVS of a chip finds the connection to its bond pads
 - Magic: fixed metal fill generation ([#881](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/881), [#908](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/908))
 - Magic: fixed LibreLane startup script incompatibility
 - `ihp-sg13g2`: Magic: `V1.c1` is exempted inside `SRAMID` and `read_sram_gds.tcl` flattens `*_BITKIT_CORNER`, as in `ihp-sg13cmos5l`, which clears the false "can't abut", "can't overlap", `Act.d` and `V1.c1` errors of the 2P SRAM macros
