@@ -60,9 +60,9 @@ run_lvs.py [--layout=<layout_path>]
            [--topcell=<topcell_name>] [--run_mode=<run_mode>]
            [--no_net_names] [--spice_comments] [--net_only] [--no_simplify]
            [--no_series_res] [--no_parallel_res] [--combine_devices] [--top_lvl_pins]
-           [--disable_tap_extraction]
+           [--disable_tap_extraction] [--global_nets=<nets>]
            [--purge] [--purge_nets] [--ignore_top_ports_mismatch]
-           [--implicit_nets=<nets>]
+           [--implicit_nets=<nets>] [--fail_on_mismatch]
 ```
 
 **Options:**
@@ -75,11 +75,13 @@ run_lvs.py [--layout=<layout_path>]
 
 - `--layout_netlist=<layout_netlist_path>` Optional path to a layout-side netlist file. When provided, layout extraction is skipped and this netlist is used for comparison/output.
 
-- `--run_dir=<run_dir_path>`          Run directory to save generated results. By default, a timestamped run directory is created in the current directory.
+- `--run_dir=<run_dir_path>`          Run directory to save generated results. By default, a timestamped run directory is created in the current directory. The result files have the name of the layout up to its first dot, or `__layout_netlist_dummy__` if only `--layout_netlist` is given. Runs with the same name there need directories of their own if they run at the same time.
 
 - `--topcell=<topcell_name>`          Specifies the name of the top cell to be used.
 
 - `--run_mode=<run_mode>`             Selects the allowed KLayout mode (`flat`, `deep`). [default: flat]
+
+- `--fail_on_mismatch`                 Exits with status 1 if the netlists do not match. Without it only a run that stops with an error or cannot write its result files does.
 
 - `--no_net_names`                    Omits net names in the extracted netlist.
 
@@ -104,6 +106,8 @@ run_lvs.py [--layout=<layout_path>]
 - `--purge_nets`                      Purges floating nets from both layout and schematic netlists.
 
 - `--ignore_top_ports_mismatch`       Ignores top-level port mismatches during comparison mode.
+
+- `--global_nets=<nets>`              Comma-separated nets that are global in the schematic although it has no `.GLOBAL` for them. The CDL of the IO cells needs `"sub!"`. An explicit pin of that name keeps its connection. A netlist of `--layout_netlist` stays as it is.
 
 - `--implicit_nets=<nets>`            Comma-separated net names/patterns for implicit connections (case-sensitive), e.g., `"VDD,VSS"` or `"*"`.
 
@@ -203,6 +207,15 @@ At the end of each CLI run, `run_lvs.py` prints an **Important Summary** table t
 - final LVS outcome
 - results directory path
 - warning/error counts and key messages
+
+#### Inductor markers
+
+Each coil needs an `IND` marker of its own with one name, the text `inductor2` or
+`inductor3`, as the PCell draws it. Markers of two coils must not touch, LVS
+would take them for one. LVS stops with an error that gives the place, if a
+marker holds more than one name or if no inductor is recognized in it. Any text
+that starts with `inductor2` or `inductor3` counts as a name, but the same name
+twice at one place, as in a coil that is drawn twice, counts once.
 
 ### GUI
 

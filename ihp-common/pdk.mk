@@ -112,6 +112,17 @@ test-DRC-cells: env
 	  python3 $(DRC_TESTS)/run_regression_cells.py)
 
 #=================================
+# --------- test-LVS-IO ----------
+#=================================
+
+.PHONY: test-LVS-IO
+test-LVS-IO: env
+	$(call skip-unless,$(LVS_TESTS)/Makefile,\
+	  echo "Running strict Klayout-LVS for the $(PDK_NAME) IO cells"; \
+	  python3 "$(TOP_DIR)/ihp-common/tests/lvs_io_cells/tap_calls.py" "$(PDK_DIR)"; \
+	  python3 "$(TOP_DIR)/ihp-common/tests/lvs_io_cells/run_lvs.py" "$(PDK_DIR)")
+
+#=================================
 # ----- test-LVS_regression ------
 #=================================
 
@@ -122,6 +133,15 @@ test-LVS-main: env
 	  $(LVS_MAKE) test-LVS-main)
 
 #=================================
+# ---- test-DRC-maximal-beol -----
+#=================================
+
+# run_regression.py leaves the maximal deck out.
+.PHONY: test-DRC-maximal-beol
+test-DRC-maximal-beol: env
+	@. $(VENV); python3 "$(TOP_DIR)/ihp-common/tests/klayout_drc_maximal_beol_test.py" "$(PDK_DIR)"
+
+#=================================
 # -------- test-LVS-cells --------
 #=================================
 
@@ -129,6 +149,15 @@ test-LVS-cells: env
 	$(call skip-unless,$(LVS_TESTS)/Makefile,\
 	  echo "Running Klayout-LVS for $(PDK_NAME) cells"; \
 	  $(LVS_MAKE) test-LVS-cells)
+
+#=================================
+# -- test-DRC-maximal-overlap --
+#=================================
+
+# run_regression.py leaves the maximal deck out.
+.PHONY: test-DRC-maximal-overlap
+test-DRC-maximal-overlap: env
+	@. $(VENV); python3 "$(TOP_DIR)/ihp-common/tests/klayout_drc_maximal_overlap_test.py" "$(PDK_DIR)"
 
 #=================================
 # -------- test-LVS-switch -------
@@ -161,6 +190,15 @@ test-LVS-%: env
 	$(call skip-unless,$(LVS_TESTS)/Makefile,\
 	  echo "Running Klayout-LVS regression for $* "; \
 	  $(LVS_MAKE) test-LVS-$*)
+
+#=================================
+# ---- test-DRC-maximal-feol -----
+#=================================
+
+# run_regression.py leaves the maximal deck out.
+.PHONY: test-DRC-maximal-feol
+test-DRC-maximal-feol: env
+	@. $(VENV); python3 "$(TOP_DIR)/ihp-common/tests/klayout_drc_maximal_feol_test.py" "$(PDK_DIR)"
 
 #=================================
 # ------ test-pycell-pins ---------
@@ -224,9 +262,13 @@ help::
 	@echo "... test-DRC-main              (Run DRC regression for all unit tests         )"
 	@echo "... test-DRC-maximal           (Run tests for rules of the maximal DRC deck   )"
 	@echo "... test-DRC-cells             (Run DRC regression for all cells              )"
+	@echo "... test-LVS-IO                (Run strict LVS for the IO cells               )"
 	@echo "... test-LVS-main              (Run LVS for all devices                       )"
+	@echo "... test-DRC-maximal-beol      (Run tests for BEOL rules of the maximal deck  )"
 	@echo "... test-LVS-<device>          (Run LVS for specific device group             )"
+	@echo "... test-DRC-maximal-feol      (Run tests for FEOL rules of the maximal deck  )"
 	@echo "... test-LVS-cells             (Run LVS for all standard cells                )"
+	@echo "... test-DRC-maximal-overlap   (Run tests for overlaps, maximal DRC deck      )"
 	@echo "... test-LVS-switch            (Run simple LVS switching test                 )"
 	@echo "... test-LVS-global-substrate  (Check .GLOBAL sub! with strict top ports      )"
 	@echo "... test-pycell-pins           (Check PCell pin geometry and connectivity     )"

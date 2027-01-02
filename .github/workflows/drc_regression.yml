@@ -125,6 +125,9 @@ jobs:
             --path ${{ matrix.pdk }}/libs.tech/klayout/tech/drc/testing/testcases/unit/activ.gds \
           || true
 
+      - name: 🧪 Test corners and overlaps in the maximal deck
+        run: make test-DRC-maximal-overlap PDK=${{ matrix.pdk }}
+
   drc_regression_cells:
     runs-on: ubuntu-24.04
 
@@ -142,7 +145,13 @@ jobs:
       - name: 🔧 Set up KLayout
         uses: ./.github/actions/setup-klayout
 
+      - name: 🧪 Test FEOL rules of the maximal deck
+        run: make test-DRC-maximal-feol PDK=${{ matrix.pdk }}
+
       # Reports and succeeds on a PDK with no run_regression_cells.py, which is
       # CMOS5L today. It starts testing for real the moment that file lands.
       - name: 🧪 Run DRC Regression for Cells
         run: make test-DRC-cells PDK=${{ matrix.pdk }}
+
+      - name: 🧪 Test BEOL rules of the maximal deck
+        run: make test-DRC-maximal-beol PDK=${{ matrix.pdk }}

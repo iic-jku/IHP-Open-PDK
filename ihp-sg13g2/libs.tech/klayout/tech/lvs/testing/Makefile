@@ -30,6 +30,20 @@ test-LVS: test-LVS-switch  test-LVS-main
 #=================================
 # ----- test-LVS_regression ------
 #=================================
+# -------- test-LVS-manual -------
+#=================================
+
+# The recipe runs in one shell, so the status of every script is collected.
+.ONESHELL:
+test-LVS-manual:
+	@echo "========== SG13G2 Manual Tests =========="
+	@rc=0
+	@bash testcases/manual_tests/esd_ptap/run_lvs.sh || rc=1
+	@bash testcases/manual_tests/implicit_connections/run_lvs.sh || rc=1
+	@bash testcases/manual_tests/sram_support/run_lvs.sh || rc=1
+	@exit $$rc
+
+#=================================
 
 .ONESHELL:
 test-LVS-main:
@@ -100,6 +114,15 @@ test-LVS-lvsres-checks:
 	@bash testcases/manual_tests/lvsres_checks/run_lvs.sh
 
 #=================================
+# ------ test-LVS-ind-checks ------
+#=================================
+
+.ONESHELL:
+test-LVS-ind-checks:
+	@echo "========== SG13G2 Inductor LVS Checks =========="
+	@bash testcases/manual_tests/ind_checks/run_lvs.sh
+
+#=================================
 # -------- test-LVS-switch -------
 #=================================
 
@@ -151,11 +174,13 @@ help:
 	@echo "... test-LVS                   (To run LVS for all devices with switching test   )"
 	@echo "... test-LVS-main              (To run LVS for all devices                       )"
 	@echo "... test-LVS-stdcells          (To run LVS for all standard cells                )"
+	@echo "... test-LVS-manual            (To run manual tests: ESD, implicit nets, SRAM    )"
 	@echo "... test-LVS-SVS               (To run manual SVS regression: 1 PASS + 2 FAIL     )"
 	@echo "... test-LVS-multiplier-checks (To run the checks of the multiplier m          )"
 	@echo "... test-LVS-cmomi-checks      (To run the cap_cmomi detection-limit checks      )"
 	@echo "... test-LVS-cmomf-checks      (To run the cap_cmomf detection-limit checks      )"
 	@echo "... test-LVS-lvsres-checks     (To run the lvsres series/parallel merge checks   )"
+	@echo "... test-LVS-ind-checks        (To run the inductor connection checks            )"
 	@echo "... test-LVS-switch            (To run simple LVS switching test                 )"
 	@echo "... test-LVS-<device>          (To run LVS for specific device group             )"
 	@echo "... list-devices               (To list all available device groups              )"
