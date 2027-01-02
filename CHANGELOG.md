@@ -146,7 +146,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout `dantenna` and `dpantenna` PCells: Metal1 now has the endcap enclosure `M1.c1` of the contacts
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout `via_stack` PCell stops with a clear message if the top layer is not above the bottom layer. Before, it drew a stack up to the highest metal or stopped with an `AttributeError`
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: RF MOS PCells now create exactly one rectangle per S, D, G and optional TIE pin, removing their remaining overlapping pin copies.
-- `ihp-sg13g2`, `ihp-sg13cmos5l`: Xschem: `pnpMPA` passes the area and perimeter of its NWell (`ac`, `pc`), so the base-collector capacitance follows the size. Before, every device had that of 1 um x 2 um.
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: Xschem: `pnpMPA` passes the area and perimeter of its NWell (`ac`, `pc`), so the base-collector capacitance follows the size. Before, every device had that of 1 um x 2 um. Netgen ignores both, since Magic does not extract them.
 
 #### LVS / DRC
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: a netlist with `.GLOBAL sub!`, as the xschem symbol `sub.sym` writes it, no longer fails the strict top-level port check, if the layout has one substrate net and no label `sub!` on another net ([#667](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/667))
