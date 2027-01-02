@@ -100,6 +100,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 #### LVS / DRC
 - KLayout LVS: `ihp-sg13g2`, `ihp-sg13cmos5l`: metal resistors (`lvsres`, `res_metal1` to `res_topmetal2`) compare W and L and merge in parallel only, never in series, so each one in the layout needs its own in the schematic
 - KLayout LVS: removed unconditional global device purging from rule deck ([#1105](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1105), [#1126](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1126))
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout DRC: `M1.e`, `M1.f`, `Mn.e`, `Mn.f` and `TM2.bR` (`ihp-sg13g2` only) now add up the parts of a parallel run that a jog splits, and the width rules of Via1 to TopVia2 report vias that are not a rectangle. In `ihp-sg13g2` `Padc.b` asks for 50 µm between openings of 45 µm, and `Sdiod.b` and `Sdiod.c` report a diode without `nSD:block` or without `SalBlock`. Some layouts may get new errors.
 - KLayout LVS: inductor metal stack now configurable per PDK ([#1068](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1068))
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout DRC: `Pas.c` is now also checked in a layout without sealring. `MIM.d` (`ihp-sg13g2`) also checks Vmim and reports a via that crosses the edge of the MIM. `Pad.i` also reports solder bump and copper pillar pads without top metal. Some layouts may get new errors
 - KLayout LVS: metal resistors mapped to `R` prefix ([#1046](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1046))

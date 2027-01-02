@@ -41,6 +41,29 @@ def between_polygons(pairs, layer)
   pairs.interacting(near.sized(2.dbu), 2)
 end
 
+# Pairs of a parallel run that jogs split into parts. projection_limits() looks at each part
+# alone, so a run above the limit made of parts at or below it is missed. Parts that follow
+# each other without a break are one run. A part as wide as the space or wider ends the run.
+# The wide line must be on the same side of the space all along the run.
+def split_runs(layer, wide, space, run)
+  min_run = run + 1.dbu
+  parts = layer.sep(wide, space, projection, projection_limits(1.dbu, min_run), transparent, angle_limit(1.0))
+  # 1 dbu less across the run: parts that only meet at a corner do not follow each other
+  runs_x = [1.dbu, -1.dbu].map do |side|
+    lines = parts.with_angle(0, both).second_edges.moved(0, side).inside_part(wide).moved(0, -side)
+    zones = lines.extended_out(space).and(parts.with_angle(0, both).polygons)
+    zones.merged.sized(0, -1.dbu).with_bbox_width(min_run, nil)
+  end
+  runs_y = [1.dbu, -1.dbu].map do |side|
+    lines = parts.with_angle(90, both).second_edges.moved(side, 0).inside_part(wide).moved(-side, 0)
+    zones = lines.extended_out(space).and(parts.with_angle(90, both).polygons)
+    zones.merged.sized(-1.dbu, 0).with_bbox_height(min_run, nil)
+  end
+  pairs = parts.with_angle(0, both).interacting(runs_x[0] + runs_x[1]) +
+          parts.with_angle(90, both).interacting(runs_y[0] + runs_y[1])
+  between_polygons(pairs, layer)
+end
+
 activ_drw = get_polygons(1, 0)
 count = activ_drw.count
 logger.info("activ_drw has #{count} polygons")
