@@ -203,6 +203,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Magic: fixed LibreLane startup script incompatibility
 - `ihp-sg13g2`: Magic: `V1.c1` is exempted inside `SRAMID` and `read_sram_gds.tcl` flattens `*_BITKIT_CORNER`, as in `ihp-sg13cmos5l`, which clears the false "can't abut", "can't overlap", `Act.d` and `V1.c1` errors of the 2P SRAM macros
 - Magic: `ihp-sg13cmos5l`: bond pads no longer fail `Slt.c` on TopMetal1, which now exempts `glass` as the `ihp-sg13g2` deck does on its top metal
+- `ihp-sg13cmos5l`: Magic DRC applies `CntB.h1` only to contact bars, no longer to the square contacts of poly resistors, as in `ihp-sg13g2` (54 false errors in each of `sg13cmos5l_IOPadVdd` and `sg13cmos5l_IOPadIOVdd`)
 
 #### PyCells
 - Isolbox PyCell: fixed `diode_layer` parameter evaluation ([#1071](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1071))
