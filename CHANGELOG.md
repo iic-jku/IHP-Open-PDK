@@ -245,6 +245,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - npn13G2 annotation fix ([#621](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/621))
 - `ihp-sg13g2`: ngspice: `isolbox`: fixed wrong operating points when the isolated p-well is connected through a tap or another resistor (ngspice reported a well voltage of some volts below ground without a warning), and transient runs that stop with `timestep too small` when the p-well is forward biased.
 - rhigh: fix poly resistor model ([#742](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/742))
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: `nmoscl_4` defaults to `w=336u` and is modelled as two `nmoscl_2` with half its `w`, `as`, `ad`, `pd` and `ps` in the ngspice, Xyce and gnucap models, so it conducts twice the current of `nmoscl_2` and has twice its capacitance. Before, it had the `w=168u` of `nmoscl_2` and conducted as much ([#1424](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1424))
 
 ---
 

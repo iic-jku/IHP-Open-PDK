@@ -8,7 +8,7 @@ I1   0  Vin1 1m
 XD1  0  Vin1 nmoscl_2 m=1 l=0.36u w=168u rfmode=1
 
 I2   0  Vin2 1m
-XD2  0  Vin2 nmoscl_4 m=1 l=0.36u w=168u rfmode=1
+XD2  0  Vin2 nmoscl_4 m=1 l=0.36u w=336u rfmode=1
 
 
 .control
