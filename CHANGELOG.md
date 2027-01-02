@@ -178,6 +178,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 #### IO cells
 - `ihp-sg13cmos5l`: `sg13cmos5l_LevelDown` places `sg13cmos5l_SecondaryProtection` again instead of a copy named `sg13g2_SecondaryProtection`, so a hierarchical LVS can pair `sg13cmos5l_LevelDown` in a design that also uses `sg13cmos5l_IOPadAnalog`. The pins of `sg13cmos5l_SecondaryProtection` are labelled `plus`/`minus`, as in the CDL ([#1408](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1408))
+- `ihp-sg13cmos5l`: IO LEF: the TopMetal1 obstruction of `sg13cmos5l_Corner` covers the whole cell, as in `sg13cmos5l_io_notracks.lef`
 
 #### IO cells
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: IO CDL: the `ptap1` of `sg13*_io_inv_x1` gives its perimeter with a unit (`P=3.16u`), and the `ptap1` of `sg13*_Filler10000` write `P=` instead of `Perim=`
