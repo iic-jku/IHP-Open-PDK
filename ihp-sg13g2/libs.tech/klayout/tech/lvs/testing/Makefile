@@ -114,6 +114,15 @@ test-LVS-lvsres-checks:
 	@bash testcases/manual_tests/lvsres_checks/run_lvs.sh
 
 #=================================
+# ------ test-LVS-ind-checks ------
+#=================================
+
+.ONESHELL:
+test-LVS-ind-checks:
+	@echo "========== SG13G2 Inductor LVS Checks =========="
+	@bash testcases/manual_tests/ind_checks/run_lvs.sh
+
+#=================================
 # -------- test-LVS-switch -------
 #=================================
 
@@ -171,6 +180,7 @@ help:
 	@echo "... test-LVS-cmomi-checks      (To run the cap_cmomi detection-limit checks      )"
 	@echo "... test-LVS-cmomf-checks      (To run the cap_cmomf detection-limit checks      )"
 	@echo "... test-LVS-lvsres-checks     (To run the lvsres series/parallel merge checks   )"
+	@echo "... test-LVS-ind-checks        (To run the inductor connection checks            )"
 	@echo "... test-LVS-switch            (To run simple LVS switching test                 )"
 	@echo "... test-LVS-<device>          (To run LVS for specific device group             )"
 	@echo "... list-devices               (To list all available device groups              )"

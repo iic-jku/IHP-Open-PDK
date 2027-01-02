@@ -181,6 +181,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout DRC: fixed CNT-A modular detection ([#887](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/887))
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: two `cap_cmomi` or `cap_cmomf` that touch are now extracted as two devices, and markers that overlap are an error. Before, flat mode took them for one if their ports are connected by pins of the parent cell, and matched a netlist with a single capacitor
 - KLayout DRC: fixed filler space/notch violations ([#924](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/924))
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: an `inductor` or `inductor3` with open turns, because a crossing or its vias are missing, or with turns shorted in the metals of the coil now stops LVS with an error. Before, it matched. The same holds for a lead that is open or does not meet the metal outside the marker on its own metal. A loop through a metal below the coil, loose winding metal and a coil that is connected to other metal outside the marker or to a contact give a warning
 - KLayout DRC: fixed Metal density min/max values
 - Netgen LVS (SG13G2, SG13CMOS5L): parallel `sg13g2_antennanp` and `sg13cmos5l_antennanp` cells are merged as intended. The setups named them `*_antennap` and read an undefined `$cell`
 - KLayout LVS: `isolbox` diode is no longer promoted out of its subckt in deep mode ([#1420](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1420))
