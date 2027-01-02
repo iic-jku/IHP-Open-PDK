@@ -207,6 +207,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - nmos clamp: fix applied ([#600](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/600))
 - Primitive GDS: rolled back incorrect `idiode*` removal
 
+#### Digital libraries
+
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: IO Liberty: `sg13*_IOPadAnalog` no longer has the placeholder timing arc of 1000 ns in the six corner files, so a chip with an analog pad has no false setup violation
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: standard cell LEF: `VDD` and `VSS` of `sg13*_sdfbbp_1` are `INOUT` like in all other cells
+- `ihp-sg13g2`: SRAM Verilog: the 30 macro files can be read by Yosys, because synthesis takes the model without the specify block
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: standard cell Verilog: flip-flops, latches and clock gates work in Verilator (with `-Wno-BLKANDNBLK`), which ignores the timing checks that drive their delayed nets
+
 #### Simulation / Tests
 - `ihp-sg13g2`: ngspice: `m` of the `npn13G2`, `npn13G2l` and `npn13G2v` subcircuits (also `_5t`) now reaches the VBIC transistor and the substrate network. Before, it only reduced the mismatch and the device current stayed that of one transistor ([#1454](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1454))
 - SG13G2 and SG13CMOS5L: repaired Xschem license headers in shared standard-cell schematics.
