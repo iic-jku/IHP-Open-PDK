@@ -88,8 +88,8 @@ run_case "2_chain_missing_device" \
 run_case "3_shorted_plates" \
   "cmomf_shorted.gds" "cmomf_shorted" "shorted.cdl" "FAIL"
 
-# Two caps under one merged Recog.momf marker. Four ports in one cluster, so
-# CapMomExtractor cannot tell which pins belong to which device and reports an
+# Two caps whose Recog.momf markers are joined by a drawn one. It has no ports, so
+# CapMomExtractor cannot tell which device it belongs to and reports an
 # extraction error naming the device it was extracting.
 run_case "4_merged_markers" \
   "cmomf_merged.gds" "cmomf_merged" "merged.cdl" "ERROR"
@@ -191,9 +191,36 @@ run_case "14_parent_pins" \
   "cmomf_parent_pins.gds" "cmomf_parent_pins" "parent_pins.cdl" "PASS" "deep"
 
 # Two caps with touching markers and strapped ports, and one of them in the netlist.
-# The pins must not be merged here, otherwise both caps are extracted as one.
+# Each marker is one device, so the missing cap is found. Flat mode used to extract
+# both caps as one and matched.
 run_case "15_parent_strap" \
-  "cmomf_parent_strap.gds" "cmomf_parent_strap" "parent_strap.cdl" "ERROR" "deep"
+  "cmomf_parent_strap.gds" "cmomf_parent_strap" "parent_strap.cdl" "FAIL"
+run_case "16_parent_strap_deep" \
+  "cmomf_parent_strap.gds" "cmomf_parent_strap" "parent_strap.cdl" "FAIL" "deep"
+
+# The same layout with both caps in the netlist.
+run_case "17_parent_strap_two" \
+  "cmomf_parent_strap.gds" "cmomf_parent_strap" "parent_strap_two.cdl" "PASS"
+run_case "18_parent_strap_two_deep" \
+  "cmomf_parent_strap.gds" "cmomf_parent_strap" "parent_strap_two.cdl" "PASS" "deep"
+
+# The second cap is moved 0.1 um into the first one, so the markers overlap.
+run_case "19_marker_overlap" \
+  "cmomf_marker_overlap.gds" "cmomf_parent_strap" "parent_strap_two.cdl" "ERROR"
+run_case "20_marker_overlap_deep" \
+  "cmomf_marker_overlap.gds" "cmomf_parent_strap" "parent_strap_two.cdl" "ERROR" "deep"
+
+# One cap placed twice at the same place is one device.
+run_case "21_marker_twice" \
+  "cmomf_marker_twice.gds" "cmomf_parent_pins" "parent_pins.cdl" "PASS"
+run_case "22_marker_twice_deep" \
+  "cmomf_marker_twice.gds" "cmomf_parent_pins" "parent_pins.cdl" "PASS" "deep"
+
+# The marker of one cap in two parts.
+run_case "23_marker_split" \
+  "cmomf_marker_split.gds" "cmomf_parent_pins" "parent_pins.cdl" "ERROR"
+run_case "24_marker_split_deep" \
+  "cmomf_marker_split.gds" "cmomf_parent_pins" "parent_pins.cdl" "ERROR" "deep"
 
 if [[ "${FAILED}" -ne 0 ]]; then
   echo "cap_cmomf checks FAILED (${FAILED} case(s) did not behave as recorded)."
@@ -201,5 +228,5 @@ if [[ "${FAILED}" -ne 0 ]]; then
   exit 1
 fi
 
-echo "cap_cmomf checks PASSED (15 cases behaved as recorded)."
+echo "cap_cmomf checks PASSED (24 cases behaved as recorded)."
 echo "Logs: ${RUN_ROOT}"

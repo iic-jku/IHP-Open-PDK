@@ -169,11 +169,30 @@ run_case "12_deep_empty_extraction_reported" \
 run_case "13_deep_wired_hierarchy" \
   "cmomf_hier_wired.gds" "cmomf_hier_wired" "hier_wired.cdl" "PASS" "deep"
 
+# Two caps with touching markers and strapped ports, and one of them in the netlist.
+# Each marker is one device, so the missing cap is found.
+run_case "14_parent_strap" \
+  "cmomf_parent_strap.gds" "cmomf_parent_strap" "parent_strap.cdl" "FAIL"
+run_case "15_parent_strap_deep" \
+  "cmomf_parent_strap.gds" "cmomf_parent_strap" "parent_strap.cdl" "FAIL" "deep"
+
+# The same layout with both caps in the netlist.
+run_case "16_parent_strap_two" \
+  "cmomf_parent_strap.gds" "cmomf_parent_strap" "parent_strap_two.cdl" "PASS"
+run_case "17_parent_strap_two_deep" \
+  "cmomf_parent_strap.gds" "cmomf_parent_strap" "parent_strap_two.cdl" "PASS" "deep"
+
+# The second cap is moved 0.1 um into the first one, so the markers overlap.
+run_case "18_marker_overlap" \
+  "cmomf_marker_overlap.gds" "cmomf_parent_strap" "parent_strap_two.cdl" "ERROR"
+run_case "19_marker_overlap_deep" \
+  "cmomf_marker_overlap.gds" "cmomf_parent_strap" "parent_strap_two.cdl" "ERROR" "deep"
+
 if [[ "${FAILED}" -ne 0 ]]; then
   echo "cap_cmomf checks FAILED (${FAILED} case(s) did not behave as recorded)."
   echo "Logs: ${RUN_ROOT}"
   exit 1
 fi
 
-echo "cap_cmomf checks PASSED (13 cases behaved as recorded)."
+echo "cap_cmomf checks PASSED (19 cases behaved as recorded)."
 echo "Logs: ${RUN_ROOT}"

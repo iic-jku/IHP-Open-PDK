@@ -172,6 +172,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - LVS: fixed SBD under CMIM issue; added testcase ([#1030](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1030))
 - KLayout LVS: `ihp-sg13g2`: `rfcmim` gets its `wfeed` with Metal5 routes in child cells over its bottom plate, it was 0 ([#1334](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1334))
 - KLayout DRC: fixed CNT-A modular detection ([#887](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/887))
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: two `cap_cmomi` or `cap_cmomf` that touch are now extracted as two devices, and markers that overlap are an error. Before, flat mode took them for one if their ports are connected by pins of the parent cell, and matched a netlist with a single capacitor
 - KLayout DRC: fixed filler space/notch violations ([#924](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/924))
 - KLayout DRC: fixed Metal density min/max values
 - Netgen LVS (SG13G2, SG13CMOS5L): parallel `sg13g2_antennanp` and `sg13cmos5l_antennanp` cells are merged as intended. The setups named them `*_antennap` and read an undefined `$cell`
