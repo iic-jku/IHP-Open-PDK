@@ -38,6 +38,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - KLayout LVS: `--purge-devices` CLI parameter; `PURGE` conditional honored in `rfmos_model_mapping.lvs` ([#1105](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1105))
 - KLayout LVS: `ihp-sg13g2`, `ihp-sg13cmos5l`: `lvsres` metal resistor, read and written as `lvsres layer=<metal>` ([#1121](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1121))
 - KLayout LVS: hierarchical isolbox testcase ([#1420](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1420))
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: `run_lvs.py --fail_on_mismatch` exits with status 1 if the netlists do not match
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: a warning names the cells without devices, which LVS does not compare
 - KLayout LVS: `npn_transformed` testcase for rotated/mirrored NPN devices ([#1427](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1427))
 - Magic/Netgen: `ihp-sg13g2`: `cap_cmomi` and `cap_cmomf` device generators, and extraction to their device models, also of the KLayout PCells `cmomi` and `cmomf` with Magic 8.3.720 or newer
 
@@ -151,6 +153,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 #### LVS / DRC
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: a netlist with `.GLOBAL sub!`, as the xschem symbol `sub.sym` writes it, no longer fails the strict top-level port check, if the layout has one substrate net and no label `sub!` on another net ([#667](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/667))
 - The `ihp-sg13cmos5l` KLayout main DRC deck now honors rule overrides supplied with `--drc_json` ([#1162](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1162)).
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: an inductor marker stops LVS with an error, if no `inductor` or `inductor3` is recognized in it, if it holds more than one name because two markers touch, or if there is no winding metal. Before, LVS could match
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout LVS: `run_lvs.py` no longer shows `PASS` for a run that stopped with an error, nor the verdict of an earlier run in the same run directory. A layout netlist that cannot be read and a result file that KLayout did not write completely end with `FAIL` and a nonzero exit status too ([#1196](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1196))
 - KLayout LVS: `ihp-sg13g2`: `schottky_nbl1` inside a closed p-tap ring around more devices, such as a sealring or a block guard ring, no longer shorts the nets inside, also where p-tap joins its own ring to that ring or to another diode ring. Its substrate region was the extent of that ring, and every contact inside joined the substrate net, on a chip with a sealring into a single net
 - Netgen LVS: the setup file ignores `mm_ok`. The Xschem SPICE netlist writes this Monte Carlo switch, the layout cannot have it, so Netgen reported property errors for every correct layout (sg13g2)
 - Netgen LVS: ignore `wfeed` on `cap_rfcmim` and match HBT device names case-insensitively (`npn13G2`, `npn13G2l`, `npn13G2v`) in `ihp-sg13g2_setup.tcl` ([#1326](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1326)) (`ihp-sg13g2`)
