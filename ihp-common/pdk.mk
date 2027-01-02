@@ -163,6 +163,15 @@ test-LVS-%: env
 	  $(LVS_MAKE) test-LVS-$*)
 
 #=================================
+# ---- test-DRC-maximal-feol -----
+#=================================
+
+# run_regression.py leaves the maximal deck out.
+.PHONY: test-DRC-maximal-feol
+test-DRC-maximal-feol: env
+	@. $(VENV); python3 "$(TOP_DIR)/ihp-common/tests/klayout_drc_maximal_feol_test.py" "$(PDK_DIR)"
+
+#=================================
 # ------ test-pycell-pins ---------
 #=================================
 
@@ -226,6 +235,7 @@ help::
 	@echo "... test-DRC-cells             (Run DRC regression for all cells              )"
 	@echo "... test-LVS-main              (Run LVS for all devices                       )"
 	@echo "... test-LVS-<device>          (Run LVS for specific device group             )"
+	@echo "... test-DRC-maximal-feol      (Run tests for FEOL rules of the maximal deck  )"
 	@echo "... test-LVS-cells             (Run LVS for all standard cells                )"
 	@echo "... test-LVS-switch            (Run simple LVS switching test                 )"
 	@echo "... test-LVS-global-substrate  (Check .GLOBAL sub! with strict top ports      )"
