@@ -227,6 +227,10 @@ lbe_drw = get_polygons(157, 0)
 count = lbe_drw.count
 logger.info("lbe_drw has #{count} polygons")
 
+ind_drw = get_polygons(27, 0)
+count = ind_drw.count
+logger.info("ind_drw has #{count} polygons")
+
 prboundary_drw = get_polygons(189, 0)
 prboundary_count = prboundary_drw.count
 logger.info("prboundary_drw has #{prboundary_count} polygons")
@@ -326,8 +330,15 @@ def output_local_density_violations(report_channel, logger, rule_name, rule_desc
     window_area = window_inside_chip.area
     next if window_area <= 0.0
 
-    material_area = material_layer.and(window_inside_chip).area
+    material_inside = material_layer.and(window_inside_chip)
+    material_area = material_inside.area
     ratio = material_area / window_area
+
+    # with_density also selects a window exactly at the limit. Compare the
+    # areas as whole numbers of dbu^2, so that no small deviation gets lost.
+    limit = Rational(limit_ratio.to_s)
+    excess = material_inside.data.area * limit.denominator - window_inside_chip.data.area * limit.numerator
+    next if mode == :min ? excess >= 0 : excess <= 0
 
     ratio_gap =
       if mode == :min
@@ -335,7 +346,6 @@ def output_local_density_violations(report_channel, logger, rule_name, rule_desc
       else
         [ratio - limit_ratio, 0.0].max
       end
-
     area_gap = ratio_gap * window_area
     direction = (mode == :min ? 'below' : 'above')
 
@@ -473,8 +483,12 @@ class DRC::DRCLayer
     tile_count_x = [1 + ((bbox.width - tile_width) / tile_step_x).floor, 1].max
     tile_count_y = [1 + ((bbox.height - tile_height) / tile_step_y).floor, 1].max
 
+    # The scan finds nothing with a single window, so a chip below 1200 um
+    # needs a second one. It lies outside of the chip and is dropped below.
+    tile_rows = tile_count_x == 1 ? [2, tile_count_y].max : tile_count_y
+
     # [tile origin, tile count] of the scans
-    scans = [[[base_origin_x, base_origin_y], [tile_count_x, tile_count_y]]]
+    scans = [[[base_origin_x, base_origin_y], [tile_count_x, tile_rows]]]
 
     need_top_row = bbox.height > tile_height + (tile_count_y - 1) * tile_step_y
     need_right_column = bbox.width > tile_width + (tile_count_x - 1) * tile_step_x
@@ -666,6 +680,8 @@ logger.info('Executing rule AFil.g2')
 afil_g2_val = drc_rules['AFil_g2'].to_f
 afil_g3_val = drc_rules['AFil_g3'].to_f
 afilg2_min, afilg3_max = activ.with_density_backup(afil_g2_val, afil_g3_val, act_tile_size, act_tile_step, chip_bbox)
+# Not checked within IND. raw keeps windows that overlap apart.
+afilg2_min.raw.select_not_inside(ind_drw)
 output_local_density_violations(report_channel,
                                 logger,
                                 'AFil.g2',
@@ -835,6 +851,8 @@ mets_lay.each_with_index do |met_lay, index|
   # Rule MFil.h: Min. Metal(n) and Metal(n):filler coverage ratio for any 800 x 800 um2 chip area [%]= 25.0.
   logger.info("Executing rule M#{metalfiller_no}Fil.h")
   mfilh_min, mfilk_max = met_lay.with_density_backup(mfil_h_val, mfil_k_val, met_tile_size, met_tile_step, chip_bbox)
+  # Not checked within IND. raw keeps windows that overlap apart.
+  mfilh_min.raw.select_not_inside(ind_drw)
   output_local_density_violations(report_channel,
                                   logger,
                                   "M#{metalfiller_no}Fil.h",
@@ -953,6 +971,8 @@ unless PRECHECK_DRC
   # Rule Slt.i: Min. Metal:slit density for any Metal plate bigger than 35 um x 35 um [%] is 6.00 %
   metals_slit_lay.zip(metals_lay, metals_names, metals_abbrev).each do |met_slit, met, met_name, met_abbrev|
     logger.info("Executing rule Slt.i_#{met_abbrev}")
+    # The slit rules do not apply inside IND
+    met = met.not(ind_drw) unless ind_drw.is_empty?
     # The check needs a slit on the plate, so polygons without one are dropped before the expensive sizing.
     # interacting() returns an empty layer without merging the metal if there are no slits at all.
     slt_i_l1 = met.interacting(met_slit).sized(-slt_i_w_sz).sized(slt_i_w_sz)
