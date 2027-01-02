@@ -104,6 +104,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout DRC: `Pas.c` is now also checked in a layout without sealring. `MIM.d` (`ihp-sg13g2`) also checks Vmim and reports a via that crosses the edge of the MIM. `Pad.i` also reports solder bump and copper pillar pads without top metal. Some layouts may get new errors
 - KLayout LVS: metal resistors mapped to `R` prefix ([#1046](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1046))
 - KLayout DRC: removed irrelevant off-grid checks ([#1025](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1025))
+- `ihp-sg13g2`, `ihp-sg13cmos5l`: KLayout DRC: `AFil.c`, `AFil.d`, `AFil.j`, `GFil.e` and `AFil.e` (`ihp-sg13g2` only) also flag filler that overlaps or crosses the shapes it must keep away from, and filler without any of the blocks it needs. `EXTBlock` of `ihp-sg13cmos5l` is checked for grid and angles. Some layouts may get new errors
 - KLayout DRC: `latchUp` flag set to true by default
 - KLayout DRC: JSON-based override of defaults ([#900](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/900))
 - KLayout DRC: `ihp-sg13cmos5l`: the main, maximal, antenna and density decks run about twice as fast on a filled chip, with the same results
