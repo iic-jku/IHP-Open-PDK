@@ -94,11 +94,11 @@ if [ -f "$OUTPUT_DIR/bondpad_70x70_python.lef" ]; then
         ERRORS=$((ERRORS + 1))
     fi
 
-    # Check CLASS COVER BUMP
-    if grep -q "CLASS COVER BUMP" "$OUTPUT_DIR/bondpad_70x70_python.lef"; then
-        echo "  ✓ CLASS COVER BUMP found"
+    # Check CLASS COVER
+    if grep -q "CLASS COVER ;" "$OUTPUT_DIR/bondpad_70x70_python.lef"; then
+        echo "  ✓ CLASS COVER found"
     else
-        echo "  ✗ CLASS COVER BUMP missing"
+        echo "  ✗ CLASS COVER missing"
         ERRORS=$((ERRORS + 1))
     fi
 
